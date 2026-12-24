@@ -1,0 +1,54 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: B
+      - generic [ref=e5]: Bookmark Library
+    - generic [ref=e6]: LOCAL WORKSPACE
+  - main [ref=e7]:
+    - generic [ref=e8]:
+      - paragraph [ref=e9]: YOUR PERSONAL COLLECTION
+      - heading "Good links. All together." [level=1] [ref=e10]
+      - paragraph [ref=e11]: Save useful resources, add a little context, and find them when you need them.
+    - generic [ref=e12]:
+      - complementary [ref=e13]:
+        - generic [ref=e14]:
+          - paragraph [ref=e15]: SAVE SOMETHING USEFUL
+          - heading "Add a bookmark" [level=2] [ref=e16]
+          - generic [ref=e17]:
+            - generic [ref=e18]: URL required
+            - textbox "URL required" [ref=e19]:
+              - /placeholder: https://example.com/qa-guide
+            - generic [ref=e20]: A complete HTTP or HTTPS address.
+            - generic [ref=e21]: Title optional
+            - textbox "Title optional" [ref=e22]:
+              - /placeholder: Give this link a useful name
+            - button "Retrieve page title" [ref=e23] [cursor=pointer]
+            - generic [ref=e24]: Tags optional
+            - textbox "Tags optional" [ref=e25]:
+              - /placeholder: qa, learning
+            - generic [ref=e26]: Separate tags with commas.
+            - button "Save bookmark" [ref=e28] [cursor=pointer]
+        - paragraph [ref=e29]:
+          - text: Your library stays on this computer.
+          - text: Title retrieval uses local training examples.
+      - region "Your bookmarks" [ref=e30]:
+        - generic [ref=e31]:
+          - heading "Your bookmarks" [level=2] [ref=e32]
+          - generic [ref=e33]: 0 bookmarks
+        - generic [ref=e34]:
+          - generic [ref=e35]:
+            - generic [ref=e36]: Search title or URL
+            - searchbox "Search title or URL" [ref=e37]: sql-practice
+          - generic [ref=e38]:
+            - generic [ref=e39]: Filter by tag
+            - combobox "Filter by tag" [ref=e40]
+          - button "Apply" [active] [ref=e41] [cursor=pointer]
+          - button "Clear" [ref=e42] [cursor=pointer]
+        - generic [ref=e43]:
+          - heading "No matching bookmarks" [level=3] [ref=e44]
+          - paragraph [ref=e45]: Try another search or clear your filters.
+  - contentinfo [ref=e46]: Bookmark Manager · QA learning workspace
+```

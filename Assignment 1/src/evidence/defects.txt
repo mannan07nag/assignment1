@@ -1,0 +1,92 @@
+DEF-01: Bookmarks are listed oldest first
+Requirement: FR03 (test case TC-05)
+Severity: Medium. No data is lost, but new bookmarks are hard to find.
+Preconditions: App running on port 3001 with the original 20 bookmarks.
+Steps:
+1. Open http://127.0.0.1:3001
+2. Look at the order of the list
+3. Open http://127.0.0.1:3001/api/bookmarks
+Expected: Newest first, IDs 20 to 1
+Actual: Oldest first, IDs 1 to 20
+Evidence: DEF-01-FR03-page-order.png, DEF-01-FR03-api-order.png, DEF-01-FR03-after-reset.png
+Retest after reset: Same result, 23 Dec 2026, 22:19 IST, automated run (all-tests-run1.txt)
+Final run: Same result, 23 Dec 2026, 23:08 IST (reports/console.log)
+
+DEF-02: Search does not find bookmarks by URL
+Requirement: FR05 (test case TC-07)
+Severity: High. A main search function does not work, and users are wrongly told there are no matches.
+Preconditions: App running on port 3001 with the original 20 bookmarks.
+Steps:
+1. Open http://127.0.0.1:3001
+2. Type sql-practice in Search and click Apply
+3. Click Clear, type api in Search and click Apply
+Expected: Step 2 shows SQLite Query Practice. Step 3 shows API Error Handling, REST API Patterns and Service Testing.
+Actual: Step 2 shows "No matching bookmarks". Step 3 does not show Service Testing.
+Evidence: DEF-02-FR05-sql-practice.png, DEF-02-FR05-api-search.png, DEF-02-FR05-api-with-qa.png, DEF-02-FR05-api-result.png
+API result: /api/bookmarks?q=sql-practice returns {"bookmarks":[]}. Expected bookmark ID 8.
+Retest after reset: Same result, 23 Dec 2026, 22:19 IST, automated run (all-tests-run1.txt)
+Final run: Same result, 23 Dec 2026, 23:08 IST (reports/console.log)
+
+DEF-03: Cancel and Esc in the delete box still delete the bookmark
+Requirement: FR07 (test case TC-12)
+Severity: Critical. The user loses data after choosing not to delete.
+Preconditions: App running on port 3001, reset to the original 20 bookmarks.
+Steps:
+1. Open http://127.0.0.1:3001
+2. Click Delete on QA Guide, then click Cancel
+3. Refresh the page and check the list and count
+4. Click Delete on Service Testing, then press Esc
+5. Refresh the page and check the list and count
+6. Open http://127.0.0.1:3001/api/bookmarks/1
+Expected: The box closes each time, both bookmarks stay and the count is 20. The API returns QA Guide.
+Actual: Both bookmarks are deleted. Count after Cancel = 19. Count after Esc = 18.
+API result: /api/bookmarks/1 returns {"error":{"code":"NOT_FOUND","message":"Bookmark not found."}}
+Evidence: DEF-03-FR07-1-before.png, DEF-03-FR07-2-dialog.png, DEF-03-FR07-3-after-cancel.png, DEF-03-FR07-4-after-esc.png, DEF-03-FR07-5-api.png
+Retest after reset: Same result, 23 Dec 2026, 22:19 IST, automated run (all-tests-run1.txt)
+Final run: Same result, 23 Dec 2026, 23:08 IST (reports/console.log)
+Automated check: delete-cancel.spec.js, 23 Dec 2026, 21:56 IST. After Cancel and after Esc, the page sends DELETE /api/bookmarks/{id}, and the API then returns 404 instead of 200.
+
+DEF-04: Editing a bookmark's title is not saved
+Requirement: FR06 (test cases TC-10, TC-23)
+Severity: High. The page shows the new title, so the user believes it was saved, but the change is lost.
+Preconditions: App running on port 3001 with the original 20 bookmarks.
+Steps:
+1. Open http://127.0.0.1:3001
+2. Click Edit on Design Notebook
+3. Change the title to Edited Notebook and save
+4. Look at the title in the list
+5. Refresh the page and look again
+Expected: The title is still Edited Notebook after the refresh.
+Actual: The title shows Edited Notebook after saving, but goes back to Design Notebook after the refresh.
+API result: PUT returns 200 and saves the new URL and tags, but GET still returns the old title.
+Evidence: DEF-04-FR06-after-refresh.png, DEF-04-FR06-after-save.png, api-rules-run1.txt
+Retest after reset: Same result, 23 Dec 2026, 22:19 IST, automated run (all-tests-run1.txt)
+Final run: Same result, 23 Dec 2026, 23:08 IST (reports/console.log)
+
+DEF-05: The API accepts and saves a bookmark with an empty URL
+Requirement: FR09 (test case TC-16)
+Severity: Medium. Bad data can be saved through the API, but the web page blocks an empty URL (TC-15 passed).
+Preconditions: App running on port 3001.
+Steps:
+1. Send POST /api/bookmarks with {"url":"","title":"Empty URL","tags":[]}
+2. Look at the response
+Expected: 400 error with code VALIDATION_ERROR, and nothing is saved.
+Actual: The bookmark is created with an empty URL (ID 35). The automated test received status 201.
+Evidence: DEF-05-FR09-empty-url-api.png, api-rules-run1.txt
+Retest after reset: Same result, 23 Dec 2026, 22:19 IST, automated run (all-tests-run1.txt)
+Final run: Same result, 23 Dec 2026, 23:08 IST (reports/console.log)
+
+DEF-06: The tag filter finds nothing when the tag is typed in capitals
+Requirement: FR02, FR04 (test case TC-26)
+Severity: Medium. Users are wrongly told there are no matches, but typing the tag in lowercase works.
+Preconditions: App running on port 3001 with the original 20 bookmarks.
+Steps:
+1. Open http://127.0.0.1:3001
+2. Type qa in Filter by tag and click Apply
+3. Click Clear, type QA in Filter by tag and click Apply
+Expected: Both show the same 10 bookmarks, because the filter should ignore case.
+Actual: qa shows 10 bookmarks. QA shows 0 bookmarks and "No matching bookmarks".
+API result: /api/bookmarks?q=GUIDE&tag=QA returns no bookmarks. Expected bookmark ID 1.
+Evidence: DEF-06-FR04-lowercase-tag.png, DEF-06-FR04-capital-tag.png, api-rules-run1.txt
+Retest after reset: Same result, 23 Dec 2026, 22:19 IST, automated run (all-tests-run1.txt)
+Final run: Same result, 23 Dec 2026, 23:08 IST (reports/console.log)

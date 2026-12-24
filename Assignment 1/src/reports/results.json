@@ -1,0 +1,1603 @@
+{
+  "config": {
+    "configFile": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\playwright.config.js",
+    "rootDir": "C:/QA/BookmarkManager/qa-bookmark-manager-participant/automation",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "reports/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/QA/BookmarkManager/qa-bookmark-manager-participant/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/QA/BookmarkManager/qa-bookmark-manager-participant/automation",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.js"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api-extra.spec.js",
+      "file": "api-extra.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-20 API: a request just under 32 KiB is accepted and one just over is rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 241,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:38:51.195Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc0ba7cfe3b28f2adaa7-61cec93f48e1cfcf6216",
+          "file": "api-extra.spec.js",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "TC-23 API: an edit with only a URL retrieves the title and clears the tags",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 62,
+                  "error": {
+                    "message": "Error: title should be retrieved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"API Handbook\"\u001b[39m\nReceived: \u001b[31m\"Service Testing\"\u001b[39m",
+                    "stack": "Error: title should be retrieved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"API Handbook\"\u001b[39m\nReceived: \u001b[31m\"Service Testing\"\u001b[39m\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-extra.spec.js:47:59",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-extra.spec.js",
+                      "column": 59,
+                      "line": 47
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 45 |\u001b[39m     \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m getOne(request\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 46 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(saved\u001b[33m.\u001b[39mtags\u001b[33m,\u001b[39m \u001b[32m'tags should be cleared'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 47 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(saved\u001b[33m.\u001b[39mtitle\u001b[33m,\u001b[39m \u001b[32m'title should be retrieved'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'API Handbook'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 48 |\u001b[39m   } \u001b[36mfinally\u001b[39m {\n \u001b[90m 49 |\u001b[39m     \u001b[90m// Put bookmark 2 back as it was\u001b[39m\n \u001b[90m 50 |\u001b[39m     \u001b[36mawait\u001b[39m request\u001b[33m.\u001b[39mput(\u001b[32m`${API}/2`\u001b[39m\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m original })\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-extra.spec.js",
+                        "column": 59,
+                        "line": 47
+                      },
+                      "message": "Error: title should be retrieved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"API Handbook\"\u001b[39m\nReceived: \u001b[31m\"Service Testing\"\u001b[39m\n\n  45 |     const saved = await getOne(request, 2);\n  46 |     expect.soft(saved.tags, 'tags should be cleared').toEqual([]);\n> 47 |     expect.soft(saved.title, 'title should be retrieved').toBe('API Handbook');\n     |                                                           ^\n  48 |   } finally {\n  49 |     // Put bookmark 2 back as it was\n  50 |     await request.put(`${API}/2`, { data: original });\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-extra.spec.js:47:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:38:51.495Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-extra.spec.js",
+                    "column": 59,
+                    "line": 47
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bc0ba7cfe3b28f2adaa7-30bfb78b48f4fce77dc3",
+          "file": "api-extra.spec.js",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "api-rules.spec.js",
+      "file": "api-rules.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-04 API: tags are trimmed, lowercased and deduplicated",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 132,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:38:53.892Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ce426b15eadf318580da-917626d193f35b64e219",
+          "file": "api-rules.spec.js",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "TC-07 API: search finds a bookmark by its URL",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 28,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   8,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   8,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:51:53",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                      "column": 53,
+                      "line": 51
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 49 |\u001b[39m\n \u001b[90m 50 |\u001b[39m test(\u001b[32m'TC-07 API: search finds a bookmark by its URL'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ request }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 51 |\u001b[39m   expect(\u001b[36mawait\u001b[39m listIds(request\u001b[33m,\u001b[39m \u001b[32m'?q=sql-practice'\u001b[39m))\u001b[33m.\u001b[39mtoEqual([\u001b[35m8\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 52 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 53 |\u001b[39m\n \u001b[90m 54 |\u001b[39m test(\u001b[32m'TC-10 API: edit saves new values and keeps ID, date and position'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ request }) \u001b[33m=>\u001b[39m {\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                        "column": 53,
+                        "line": 51
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   8,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n\n  49 |\n  50 | test('TC-07 API: search finds a bookmark by its URL', async ({ request }) => {\n> 51 |   expect(await listIds(request, '?q=sql-practice')).toEqual([8]);\n     |                                                     ^\n  52 | });\n  53 |\n  54 | test('TC-10 API: edit saves new values and keeps ID, date and position', async ({ request }) => {\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:51:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:38:54.078Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                    "column": 53,
+                    "line": 51
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ce426b15eadf318580da-c9da566d0475fdd34c60",
+          "file": "api-rules.spec.js",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "TC-10 API: edit saves new values and keeps ID, date and position",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 153,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,8 +2,8 @@\u001b[39m\n\u001b[2m    \"createdAt\": \"2026-12-23T17:38:56.707Z\",\u001b[22m\n\u001b[2m    \"id\": 23,\u001b[22m\n\u001b[2m    \"tags\": Array [\u001b[22m\n\u001b[2m      \"edited\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[32m-   \"title\": \"TC10 After\",\u001b[39m\n\u001b[31m+   \"title\": \"TC10 Before\",\u001b[39m\n\u001b[2m    \"url\": \"https://example.com/tc10-edited-1798047536774\",\u001b[22m\n\u001b[2m  }\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,8 +2,8 @@\u001b[39m\n\u001b[2m    \"createdAt\": \"2026-12-23T17:38:56.707Z\",\u001b[22m\n\u001b[2m    \"id\": 23,\u001b[22m\n\u001b[2m    \"tags\": Array [\u001b[22m\n\u001b[2m      \"edited\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[32m-   \"title\": \"TC10 After\",\u001b[39m\n\u001b[31m+   \"title\": \"TC10 Before\",\u001b[39m\n\u001b[2m    \"url\": \"https://example.com/tc10-edited-1798047536774\",\u001b[22m\n\u001b[2m  }\u001b[22m\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:63:46",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                      "column": 46,
+                      "line": 63
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 61 |\u001b[39m   expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 62 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 63 |\u001b[39m   expect(\u001b[36mawait\u001b[39m getOne(request\u001b[33m,\u001b[39m original\u001b[33m.\u001b[39mid))\u001b[33m.\u001b[39mtoEqual({\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 64 |\u001b[39m     id\u001b[33m:\u001b[39m original\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m\n \u001b[90m 65 |\u001b[39m     createdAt\u001b[33m:\u001b[39m original\u001b[33m.\u001b[39mcreatedAt\u001b[33m,\u001b[39m\n \u001b[90m 66 |\u001b[39m     \u001b[33m...\u001b[39mchanges\u001b[33m,\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                        "column": 46,
+                        "line": 63
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,8 +2,8 @@\u001b[39m\n\u001b[2m    \"createdAt\": \"2026-12-23T17:38:56.707Z\",\u001b[22m\n\u001b[2m    \"id\": 23,\u001b[22m\n\u001b[2m    \"tags\": Array [\u001b[22m\n\u001b[2m      \"edited\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[32m-   \"title\": \"TC10 After\",\u001b[39m\n\u001b[31m+   \"title\": \"TC10 Before\",\u001b[39m\n\u001b[2m    \"url\": \"https://example.com/tc10-edited-1798047536774\",\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  61 |   expect(response.status()).toBe(200);\n  62 |\n> 63 |   expect(await getOne(request, original.id)).toEqual({\n     |                                              ^\n  64 |     id: original.id,\n  65 |     createdAt: original.createdAt,\n  66 |     ...changes,\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:63:46"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:38:56.631Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                    "column": 46,
+                    "line": 63
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ce426b15eadf318580da-44f47f545bf556403932",
+          "file": "api-rules.spec.js",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "TC-16 API: invalid URLs are rejected and not saved",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 184,
+                  "error": {
+                    "message": "Error: URL value: \"\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                    "stack": "Error: URL value: \"\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:78:43",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                      "column": 43,
+                      "line": 78
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 76 |\u001b[39m     \u001b[36mconst\u001b[39m label \u001b[33m=\u001b[39m \u001b[32m`URL value: ${JSON.stringify(url)}`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 77 |\u001b[39m     \u001b[36mconst\u001b[39m response \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m add(request\u001b[33m,\u001b[39m { url\u001b[33m,\u001b[39m title\u001b[33m:\u001b[39m \u001b[32m'TC16 Invalid'\u001b[39m\u001b[33m,\u001b[39m tags\u001b[33m:\u001b[39m [] })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 78 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(response\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m label)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 79 |\u001b[39m     \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 80 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(body\u001b[33m.\u001b[39merror\u001b[33m?\u001b[39m\u001b[33m.\u001b[39mcode\u001b[33m,\u001b[39m label)\u001b[33m.\u001b[39mtoBe(\u001b[32m'VALIDATION_ERROR'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(body\u001b[33m.\u001b[39merror\u001b[33m?\u001b[39m\u001b[33m.\u001b[39mmessage\u001b[33m,\u001b[39m label)\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                        "column": 43,
+                        "line": 78
+                      },
+                      "message": "Error: URL value: \"\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n  76 |     const label = `URL value: ${JSON.stringify(url)}`;\n  77 |     const response = await add(request, { url, title: 'TC16 Invalid', tags: [] });\n> 78 |     expect.soft(response.status(), label).toBe(400);\n     |                                           ^\n  79 |     const body = await response.json();\n  80 |     expect.soft(body.error?.code, label).toBe('VALIDATION_ERROR');\n  81 |     expect.soft(body.error?.message, label).toBeTruthy();\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:78:43"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                        "column": 42,
+                        "line": 80
+                      },
+                      "message": "Error: URL value: \"\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"VALIDATION_ERROR\"\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m\n\n  78 |     expect.soft(response.status(), label).toBe(400);\n  79 |     const body = await response.json();\n> 80 |     expect.soft(body.error?.code, label).toBe('VALIDATION_ERROR');\n     |                                          ^\n  81 |     expect.soft(body.error?.message, label).toBeTruthy();\n  82 |   }\n  83 |   expect(await listIds(request)).toEqual(before);\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:80:42"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                        "column": 45,
+                        "line": 81
+                      },
+                      "message": "Error: URL value: \"\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\n  79 |     const body = await response.json();\n  80 |     expect.soft(body.error?.code, label).toBe('VALIDATION_ERROR');\n> 81 |     expect.soft(body.error?.message, label).toBeTruthy();\n     |                                             ^\n  82 |   }\n  83 |   expect(await listIds(request)).toEqual(before);\n  84 | });\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:81:45"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                        "column": 34,
+                        "line": 83
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -17,6 +17,7 @@\u001b[39m\n\u001b[2m    16,\u001b[22m\n\u001b[2m    17,\u001b[22m\n\u001b[2m    18,\u001b[22m\n\u001b[2m    19,\u001b[22m\n\u001b[2m    20,\u001b[22m\n\u001b[31m+   25,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  81 |     expect.soft(body.error?.message, label).toBeTruthy();\n  82 |   }\n> 83 |   expect(await listIds(request)).toEqual(before);\n     |                                  ^\n  84 | });\n  85 |\n  86 | test('TC-17 API: a duplicate URL is rejected and not saved', async ({ request }) => {\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:83:34"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:38:59.076Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                    "column": 43,
+                    "line": 78
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ce426b15eadf318580da-889a7799df8f26d47052",
+          "file": "api-rules.spec.js",
+          "line": 88,
+          "column": 1
+        },
+        {
+          "title": "TC-17 API: a duplicate URL is rejected and not saved",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 138,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:01.540Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ce426b15eadf318580da-24e03e66416ed65ed6db",
+          "file": "api-rules.spec.js",
+          "line": 107,
+          "column": 1
+        },
+        {
+          "title": "TC-21 API: only an exact URL match counts as a duplicate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 105,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:01.715Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ce426b15eadf318580da-b7c3a843a0a20ef1f31e",
+          "file": "api-rules.spec.js",
+          "line": 126,
+          "column": 1
+        },
+        {
+          "title": "TC-24 API: a deleted bookmark is gone",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 33,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:01.845Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ce426b15eadf318580da-d2d193864cb1b2eda24f",
+          "file": "api-rules.spec.js",
+          "line": 170,
+          "column": 1
+        },
+        {
+          "title": "TC-26 API: tag filter is exact, ignores case and combines with search",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 47,
+                  "error": {
+                    "message": "Error: tag API\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 6\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   6,\u001b[39m\n\u001b[32m-   12,\u001b[39m\n\u001b[32m-   19,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m",
+                    "stack": "Error: tag API\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 6\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   6,\u001b[39m\n\u001b[32m-   12,\u001b[39m\n\u001b[32m-   19,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:129:76",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                      "column": 76,
+                      "line": 129
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 127 |\u001b[39m\n \u001b[90m 128 |\u001b[39m test(\u001b[32m'TC-26 API: tag filter is exact, ignores case and combines with search'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ request }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 129 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(sorted(\u001b[36mawait\u001b[39m listIds(request\u001b[33m,\u001b[39m \u001b[32m'?tag=%20API%20'\u001b[39m))\u001b[33m,\u001b[39m \u001b[32m'tag API'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m6\u001b[39m\u001b[33m,\u001b[39m \u001b[35m12\u001b[39m\u001b[33m,\u001b[39m \u001b[35m19\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 130 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m listIds(request\u001b[33m,\u001b[39m \u001b[32m'?tag=ap'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'part of a tag'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 131 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m listIds(request\u001b[33m,\u001b[39m \u001b[32m'?q=GUIDE&tag=QA'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'search and tag'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m 132 |\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                        "column": 76,
+                        "line": 129
+                      },
+                      "message": "Error: tag API\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 6\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   6,\u001b[39m\n\u001b[32m-   12,\u001b[39m\n\u001b[32m-   19,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n\n  127 |\n  128 | test('TC-26 API: tag filter is exact, ignores case and combines with search', async ({ request }) => {\n> 129 |   expect.soft(sorted(await listIds(request, '?tag=%20API%20')), 'tag API').toEqual([2, 6, 12, 19]);\n      |                                                                            ^\n  130 |   expect.soft(await listIds(request, '?tag=ap'), 'part of a tag').toEqual([]);\n  131 |   expect.soft(await listIds(request, '?q=GUIDE&tag=QA'), 'search and tag').toEqual([1]);\n  132 |\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:129:76"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                        "column": 76,
+                        "line": 131
+                      },
+                      "message": "Error: search and tag\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n\n  129 |   expect.soft(sorted(await listIds(request, '?tag=%20API%20')), 'tag API').toEqual([2, 6, 12, 19]);\n  130 |   expect.soft(await listIds(request, '?tag=ap'), 'part of a tag').toEqual([]);\n> 131 |   expect.soft(await listIds(request, '?q=GUIDE&tag=QA'), 'search and tag').toEqual([1]);\n      |                                                                            ^\n  132 |\n  133 |   const repeated = await request.get(`${API}?q=a&q=b`);\n  134 |   expect(repeated.status()).toBe(400);\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js:131:76"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:01.891Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\api-rules.spec.js",
+                    "column": 76,
+                    "line": 129
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ce426b15eadf318580da-318324b7b8e143d407be",
+          "file": "api-rules.spec.js",
+          "line": 188,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "delete-cancel.spec.js",
+      "file": "delete-cancel.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-12 UI: Cancel keeps the bookmark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6643,
+                  "error": {
+                    "message": "Error: no delete request should be sent\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"http://127.0.0.1:3001/api/bookmarks/32\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: no delete request should be sent\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"http://127.0.0.1:3001/api/bookmarks/32\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at checkBookmarkIsKept (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:35:67)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:42:3",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                      "column": 67,
+                      "line": 35
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 33 |\u001b[39m\n \u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(deleteRequests\u001b[33m,\u001b[39m \u001b[32m'no delete request should be sent'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m   \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m request\u001b[33m.\u001b[39m\u001b[36mget\u001b[39m(\u001b[32m`/api/bookmarks/${id}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(saved\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'bookmark should still be saved'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m   \u001b[36mawait\u001b[39m expect(card\u001b[33m,\u001b[39m \u001b[32m'bookmark should still be on the page'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                        "column": 67,
+                        "line": 35
+                      },
+                      "message": "Error: no delete request should be sent\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"http://127.0.0.1:3001/api/bookmarks/32\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  33 |\n  34 |   await page.reload();\n> 35 |   expect.soft(deleteRequests, 'no delete request should be sent').toEqual([]);\n     |                                                                   ^\n  36 |   const saved = await request.get(`/api/bookmarks/${id}`);\n  37 |   expect.soft(saved.status(), 'bookmark should still be saved').toBe(200);\n  38 |   await expect(card, 'bookmark should still be on the page').toBeVisible();\n    at checkBookmarkIsKept (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:35:67)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:42:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                        "column": 65,
+                        "line": 37
+                      },
+                      "message": "Error: bookmark should still be saved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m404\u001b[39m\n\n  35 |   expect.soft(deleteRequests, 'no delete request should be sent').toEqual([]);\n  36 |   const saved = await request.get(`/api/bookmarks/${id}`);\n> 37 |   expect.soft(saved.status(), 'bookmark should still be saved').toBe(200);\n     |                                                                 ^\n  38 |   await expect(card, 'bookmark should still be on the page').toBeVisible();\n  39 | }\n  40 |\n    at checkBookmarkIsKept (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:37:65)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:42:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                        "column": 62,
+                        "line": 38
+                      },
+                      "message": "Error: bookmark should still be on the page\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('bookmark-32')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - bookmark should still be on the page with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('bookmark-32')\u001b[22m\n\n\n  36 |   const saved = await request.get(`/api/bookmarks/${id}`);\n  37 |   expect.soft(saved.status(), 'bookmark should still be saved').toBe(200);\n> 38 |   await expect(card, 'bookmark should still be on the page').toBeVisible();\n     |                                                              ^\n  39 | }\n  40 |\n  41 | test('TC-12 UI: Cancel keeps the bookmark', async ({ page, request }) => {\n    at checkBookmarkIsKept (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:38:62)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:42:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:04.210Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\delete-cancel-TC-12-UI-Cancel-keeps-the-bookmark\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\delete-cancel-TC-12-UI-Cancel-keeps-the-bookmark\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                    "column": 67,
+                    "line": 35
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "df21e0a4d5e1f1783c9b-48fa26d6e66068ceb3f3",
+          "file": "delete-cancel.spec.js",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "TC-12 UI: Escape keeps the bookmark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6410,
+                  "error": {
+                    "message": "Error: no delete request should be sent\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"http://127.0.0.1:3001/api/bookmarks/33\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: no delete request should be sent\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"http://127.0.0.1:3001/api/bookmarks/33\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at checkBookmarkIsKept (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:35:67)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:46:3",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                      "column": 67,
+                      "line": 35
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 33 |\u001b[39m\n \u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(deleteRequests\u001b[33m,\u001b[39m \u001b[32m'no delete request should be sent'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m   \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m request\u001b[33m.\u001b[39m\u001b[36mget\u001b[39m(\u001b[32m`/api/bookmarks/${id}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(saved\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'bookmark should still be saved'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m   \u001b[36mawait\u001b[39m expect(card\u001b[33m,\u001b[39m \u001b[32m'bookmark should still be on the page'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                        "column": 67,
+                        "line": 35
+                      },
+                      "message": "Error: no delete request should be sent\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"http://127.0.0.1:3001/api/bookmarks/33\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  33 |\n  34 |   await page.reload();\n> 35 |   expect.soft(deleteRequests, 'no delete request should be sent').toEqual([]);\n     |                                                                   ^\n  36 |   const saved = await request.get(`/api/bookmarks/${id}`);\n  37 |   expect.soft(saved.status(), 'bookmark should still be saved').toBe(200);\n  38 |   await expect(card, 'bookmark should still be on the page').toBeVisible();\n    at checkBookmarkIsKept (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:35:67)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:46:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                        "column": 65,
+                        "line": 37
+                      },
+                      "message": "Error: bookmark should still be saved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m404\u001b[39m\n\n  35 |   expect.soft(deleteRequests, 'no delete request should be sent').toEqual([]);\n  36 |   const saved = await request.get(`/api/bookmarks/${id}`);\n> 37 |   expect.soft(saved.status(), 'bookmark should still be saved').toBe(200);\n     |                                                                 ^\n  38 |   await expect(card, 'bookmark should still be on the page').toBeVisible();\n  39 | }\n  40 |\n    at checkBookmarkIsKept (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:37:65)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:46:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                        "column": 62,
+                        "line": 38
+                      },
+                      "message": "Error: bookmark should still be on the page\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('bookmark-33')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - bookmark should still be on the page with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('bookmark-33')\u001b[22m\n\n\n  36 |   const saved = await request.get(`/api/bookmarks/${id}`);\n  37 |   expect.soft(saved.status(), 'bookmark should still be saved').toBe(200);\n> 38 |   await expect(card, 'bookmark should still be on the page').toBeVisible();\n     |                                                              ^\n  39 | }\n  40 |\n  41 | test('TC-12 UI: Cancel keeps the bookmark', async ({ page, request }) => {\n    at checkBookmarkIsKept (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:38:62)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js:46:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:14.360Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\delete-cancel-TC-12-UI-Escape-keeps-the-bookmark\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\delete-cancel-TC-12-UI-Escape-keeps-the-bookmark\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\delete-cancel.spec.js",
+                    "column": 67,
+                    "line": 35
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "df21e0a4d5e1f1783c9b-23aa0425f9ab2ad7dbb1",
+          "file": "delete-cancel.spec.js",
+          "line": 53,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "list-order.spec.js",
+      "file": "list-order.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-05 API: bookmarks are returned newest first",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 78,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 19\u001b[39m\n\u001b[31m+ Received  + 19\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   20,\u001b[39m\n\u001b[32m-   19,\u001b[39m\n\u001b[32m-   18,\u001b[39m\n\u001b[32m-   17,\u001b[39m\n\u001b[32m-   16,\u001b[39m\n\u001b[32m-   15,\u001b[39m\n\u001b[32m-   14,\u001b[39m\n\u001b[32m-   13,\u001b[39m\n\u001b[32m-   12,\u001b[39m\n\u001b[32m-   11,\u001b[39m\n\u001b[32m-   10,\u001b[39m\n\u001b[32m-   9,\u001b[39m\n\u001b[32m-   8,\u001b[39m\n\u001b[32m-   7,\u001b[39m\n\u001b[32m-   6,\u001b[39m\n\u001b[32m-   5,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[31m+   2,\u001b[39m\n\u001b[31m+   3,\u001b[39m\n\u001b[31m+   4,\u001b[39m\n\u001b[31m+   5,\u001b[39m\n\u001b[31m+   6,\u001b[39m\n\u001b[31m+   7,\u001b[39m\n\u001b[31m+   8,\u001b[39m\n\u001b[31m+   9,\u001b[39m\n\u001b[31m+   10,\u001b[39m\n\u001b[31m+   11,\u001b[39m\n\u001b[31m+   12,\u001b[39m\n\u001b[31m+   13,\u001b[39m\n\u001b[31m+   14,\u001b[39m\n\u001b[31m+   15,\u001b[39m\n\u001b[31m+   16,\u001b[39m\n\u001b[31m+   17,\u001b[39m\n\u001b[31m+   18,\u001b[39m\n\u001b[31m+   19,\u001b[39m\n\u001b[31m+   20,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 19\u001b[39m\n\u001b[31m+ Received  + 19\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   20,\u001b[39m\n\u001b[32m-   19,\u001b[39m\n\u001b[32m-   18,\u001b[39m\n\u001b[32m-   17,\u001b[39m\n\u001b[32m-   16,\u001b[39m\n\u001b[32m-   15,\u001b[39m\n\u001b[32m-   14,\u001b[39m\n\u001b[32m-   13,\u001b[39m\n\u001b[32m-   12,\u001b[39m\n\u001b[32m-   11,\u001b[39m\n\u001b[32m-   10,\u001b[39m\n\u001b[32m-   9,\u001b[39m\n\u001b[32m-   8,\u001b[39m\n\u001b[32m-   7,\u001b[39m\n\u001b[32m-   6,\u001b[39m\n\u001b[32m-   5,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[31m+   2,\u001b[39m\n\u001b[31m+   3,\u001b[39m\n\u001b[31m+   4,\u001b[39m\n\u001b[31m+   5,\u001b[39m\n\u001b[31m+   6,\u001b[39m\n\u001b[31m+   7,\u001b[39m\n\u001b[31m+   8,\u001b[39m\n\u001b[31m+   9,\u001b[39m\n\u001b[31m+   10,\u001b[39m\n\u001b[31m+   11,\u001b[39m\n\u001b[31m+   12,\u001b[39m\n\u001b[31m+   13,\u001b[39m\n\u001b[31m+   14,\u001b[39m\n\u001b[31m+   15,\u001b[39m\n\u001b[31m+   16,\u001b[39m\n\u001b[31m+   17,\u001b[39m\n\u001b[31m+   18,\u001b[39m\n\u001b[31m+   19,\u001b[39m\n\u001b[31m+   20,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js:11:38",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js",
+                      "column": 38,
+                      "line": 11
+                    },
+                    "snippet": "\u001b[0m \u001b[90m  9 |\u001b[39m\n \u001b[90m 10 |\u001b[39m   \u001b[36mconst\u001b[39m { bookmarks } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 11 |\u001b[39m   expect(bookmarks\u001b[33m.\u001b[39mmap((b) \u001b[33m=>\u001b[39m b\u001b[33m.\u001b[39mid))\u001b[33m.\u001b[39mtoEqual(newestFirst)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 12 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 13 |\u001b[39m\n \u001b[90m 14 |\u001b[39m test(\u001b[32m'TC-05 UI: bookmarks are shown newest first'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js",
+                        "column": 38,
+                        "line": 11
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 19\u001b[39m\n\u001b[31m+ Received  + 19\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   20,\u001b[39m\n\u001b[32m-   19,\u001b[39m\n\u001b[32m-   18,\u001b[39m\n\u001b[32m-   17,\u001b[39m\n\u001b[32m-   16,\u001b[39m\n\u001b[32m-   15,\u001b[39m\n\u001b[32m-   14,\u001b[39m\n\u001b[32m-   13,\u001b[39m\n\u001b[32m-   12,\u001b[39m\n\u001b[32m-   11,\u001b[39m\n\u001b[32m-   10,\u001b[39m\n\u001b[32m-   9,\u001b[39m\n\u001b[32m-   8,\u001b[39m\n\u001b[32m-   7,\u001b[39m\n\u001b[32m-   6,\u001b[39m\n\u001b[32m-   5,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[31m+   2,\u001b[39m\n\u001b[31m+   3,\u001b[39m\n\u001b[31m+   4,\u001b[39m\n\u001b[31m+   5,\u001b[39m\n\u001b[31m+   6,\u001b[39m\n\u001b[31m+   7,\u001b[39m\n\u001b[31m+   8,\u001b[39m\n\u001b[31m+   9,\u001b[39m\n\u001b[31m+   10,\u001b[39m\n\u001b[31m+   11,\u001b[39m\n\u001b[31m+   12,\u001b[39m\n\u001b[31m+   13,\u001b[39m\n\u001b[31m+   14,\u001b[39m\n\u001b[31m+   15,\u001b[39m\n\u001b[31m+   16,\u001b[39m\n\u001b[31m+   17,\u001b[39m\n\u001b[31m+   18,\u001b[39m\n\u001b[31m+   19,\u001b[39m\n\u001b[31m+   20,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n   9 |\n  10 |   const { bookmarks } = await response.json();\n> 11 |   expect(bookmarks.map((b) => b.id)).toEqual(newestFirst);\n     |                                      ^\n  12 | });\n  13 |\n  14 | test('TC-05 UI: bookmarks are shown newest first', async ({ page }) => {\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js:11:38"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:24.201Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js",
+                    "column": 38,
+                    "line": 11
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1a1f8386c325b5a6d1e5-0ed4ccce80151f333929",
+          "file": "list-order.spec.js",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "TC-05 UI: bookmarks are shown newest first",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1006,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 19\u001b[39m\n\u001b[31m+ Received  + 19\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"bookmark-20\",\u001b[39m\n\u001b[32m-   \"bookmark-19\",\u001b[39m\n\u001b[32m-   \"bookmark-18\",\u001b[39m\n\u001b[32m-   \"bookmark-17\",\u001b[39m\n\u001b[32m-   \"bookmark-16\",\u001b[39m\n\u001b[32m-   \"bookmark-15\",\u001b[39m\n\u001b[32m-   \"bookmark-14\",\u001b[39m\n\u001b[32m-   \"bookmark-13\",\u001b[39m\n\u001b[32m-   \"bookmark-12\",\u001b[39m\n\u001b[32m-   \"bookmark-11\",\u001b[39m\n\u001b[32m-   \"bookmark-10\",\u001b[39m\n\u001b[32m-   \"bookmark-9\",\u001b[39m\n\u001b[32m-   \"bookmark-8\",\u001b[39m\n\u001b[32m-   \"bookmark-7\",\u001b[39m\n\u001b[32m-   \"bookmark-6\",\u001b[39m\n\u001b[32m-   \"bookmark-5\",\u001b[39m\n\u001b[32m-   \"bookmark-4\",\u001b[39m\n\u001b[32m-   \"bookmark-3\",\u001b[39m\n\u001b[32m-   \"bookmark-2\",\u001b[39m\n\u001b[2m    \"bookmark-1\",\u001b[22m\n\u001b[31m+   \"bookmark-2\",\u001b[39m\n\u001b[31m+   \"bookmark-3\",\u001b[39m\n\u001b[31m+   \"bookmark-4\",\u001b[39m\n\u001b[31m+   \"bookmark-5\",\u001b[39m\n\u001b[31m+   \"bookmark-6\",\u001b[39m\n\u001b[31m+   \"bookmark-7\",\u001b[39m\n\u001b[31m+   \"bookmark-8\",\u001b[39m\n\u001b[31m+   \"bookmark-9\",\u001b[39m\n\u001b[31m+   \"bookmark-10\",\u001b[39m\n\u001b[31m+   \"bookmark-11\",\u001b[39m\n\u001b[31m+   \"bookmark-12\",\u001b[39m\n\u001b[31m+   \"bookmark-13\",\u001b[39m\n\u001b[31m+   \"bookmark-14\",\u001b[39m\n\u001b[31m+   \"bookmark-15\",\u001b[39m\n\u001b[31m+   \"bookmark-16\",\u001b[39m\n\u001b[31m+   \"bookmark-17\",\u001b[39m\n\u001b[31m+   \"bookmark-18\",\u001b[39m\n\u001b[31m+   \"bookmark-19\",\u001b[39m\n\u001b[31m+   \"bookmark-20\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 19\u001b[39m\n\u001b[31m+ Received  + 19\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"bookmark-20\",\u001b[39m\n\u001b[32m-   \"bookmark-19\",\u001b[39m\n\u001b[32m-   \"bookmark-18\",\u001b[39m\n\u001b[32m-   \"bookmark-17\",\u001b[39m\n\u001b[32m-   \"bookmark-16\",\u001b[39m\n\u001b[32m-   \"bookmark-15\",\u001b[39m\n\u001b[32m-   \"bookmark-14\",\u001b[39m\n\u001b[32m-   \"bookmark-13\",\u001b[39m\n\u001b[32m-   \"bookmark-12\",\u001b[39m\n\u001b[32m-   \"bookmark-11\",\u001b[39m\n\u001b[32m-   \"bookmark-10\",\u001b[39m\n\u001b[32m-   \"bookmark-9\",\u001b[39m\n\u001b[32m-   \"bookmark-8\",\u001b[39m\n\u001b[32m-   \"bookmark-7\",\u001b[39m\n\u001b[32m-   \"bookmark-6\",\u001b[39m\n\u001b[32m-   \"bookmark-5\",\u001b[39m\n\u001b[32m-   \"bookmark-4\",\u001b[39m\n\u001b[32m-   \"bookmark-3\",\u001b[39m\n\u001b[32m-   \"bookmark-2\",\u001b[39m\n\u001b[2m    \"bookmark-1\",\u001b[22m\n\u001b[31m+   \"bookmark-2\",\u001b[39m\n\u001b[31m+   \"bookmark-3\",\u001b[39m\n\u001b[31m+   \"bookmark-4\",\u001b[39m\n\u001b[31m+   \"bookmark-5\",\u001b[39m\n\u001b[31m+   \"bookmark-6\",\u001b[39m\n\u001b[31m+   \"bookmark-7\",\u001b[39m\n\u001b[31m+   \"bookmark-8\",\u001b[39m\n\u001b[31m+   \"bookmark-9\",\u001b[39m\n\u001b[31m+   \"bookmark-10\",\u001b[39m\n\u001b[31m+   \"bookmark-11\",\u001b[39m\n\u001b[31m+   \"bookmark-12\",\u001b[39m\n\u001b[31m+   \"bookmark-13\",\u001b[39m\n\u001b[31m+   \"bookmark-14\",\u001b[39m\n\u001b[31m+   \"bookmark-15\",\u001b[39m\n\u001b[31m+   \"bookmark-16\",\u001b[39m\n\u001b[31m+   \"bookmark-17\",\u001b[39m\n\u001b[31m+   \"bookmark-18\",\u001b[39m\n\u001b[31m+   \"bookmark-19\",\u001b[39m\n\u001b[31m+   \"bookmark-20\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js:21:17",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js",
+                      "column": 17,
+                      "line": 21
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 19 |\u001b[39m\n \u001b[90m 20 |\u001b[39m   \u001b[36mconst\u001b[39m names \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m cards\u001b[33m.\u001b[39mevaluateAll((els) \u001b[33m=>\u001b[39m els\u001b[33m.\u001b[39mmap((el) \u001b[33m=>\u001b[39m el\u001b[33m.\u001b[39mdataset\u001b[33m.\u001b[39mtestid))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 21 |\u001b[39m   expect(names)\u001b[33m.\u001b[39mtoEqual(newestFirst\u001b[33m.\u001b[39mmap((id) \u001b[33m=>\u001b[39m \u001b[32m`bookmark-${id}`\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 22 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js",
+                        "column": 17,
+                        "line": 21
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 19\u001b[39m\n\u001b[31m+ Received  + 19\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"bookmark-20\",\u001b[39m\n\u001b[32m-   \"bookmark-19\",\u001b[39m\n\u001b[32m-   \"bookmark-18\",\u001b[39m\n\u001b[32m-   \"bookmark-17\",\u001b[39m\n\u001b[32m-   \"bookmark-16\",\u001b[39m\n\u001b[32m-   \"bookmark-15\",\u001b[39m\n\u001b[32m-   \"bookmark-14\",\u001b[39m\n\u001b[32m-   \"bookmark-13\",\u001b[39m\n\u001b[32m-   \"bookmark-12\",\u001b[39m\n\u001b[32m-   \"bookmark-11\",\u001b[39m\n\u001b[32m-   \"bookmark-10\",\u001b[39m\n\u001b[32m-   \"bookmark-9\",\u001b[39m\n\u001b[32m-   \"bookmark-8\",\u001b[39m\n\u001b[32m-   \"bookmark-7\",\u001b[39m\n\u001b[32m-   \"bookmark-6\",\u001b[39m\n\u001b[32m-   \"bookmark-5\",\u001b[39m\n\u001b[32m-   \"bookmark-4\",\u001b[39m\n\u001b[32m-   \"bookmark-3\",\u001b[39m\n\u001b[32m-   \"bookmark-2\",\u001b[39m\n\u001b[2m    \"bookmark-1\",\u001b[22m\n\u001b[31m+   \"bookmark-2\",\u001b[39m\n\u001b[31m+   \"bookmark-3\",\u001b[39m\n\u001b[31m+   \"bookmark-4\",\u001b[39m\n\u001b[31m+   \"bookmark-5\",\u001b[39m\n\u001b[31m+   \"bookmark-6\",\u001b[39m\n\u001b[31m+   \"bookmark-7\",\u001b[39m\n\u001b[31m+   \"bookmark-8\",\u001b[39m\n\u001b[31m+   \"bookmark-9\",\u001b[39m\n\u001b[31m+   \"bookmark-10\",\u001b[39m\n\u001b[31m+   \"bookmark-11\",\u001b[39m\n\u001b[31m+   \"bookmark-12\",\u001b[39m\n\u001b[31m+   \"bookmark-13\",\u001b[39m\n\u001b[31m+   \"bookmark-14\",\u001b[39m\n\u001b[31m+   \"bookmark-15\",\u001b[39m\n\u001b[31m+   \"bookmark-16\",\u001b[39m\n\u001b[31m+   \"bookmark-17\",\u001b[39m\n\u001b[31m+   \"bookmark-18\",\u001b[39m\n\u001b[31m+   \"bookmark-19\",\u001b[39m\n\u001b[31m+   \"bookmark-20\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  19 |\n  20 |   const names = await cards.evaluateAll((els) => els.map((el) => el.dataset.testid));\n> 21 |   expect(names).toEqual(newestFirst.map((id) => `bookmark-${id}`));\n     |                 ^\n  22 | });\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js:21:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:26.503Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\list-order-TC-05-UI-bookmarks-are-shown-newest-first\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\list-order-TC-05-UI-bookmarks-are-shown-newest-first\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\list-order.spec.js",
+                    "column": 17,
+                    "line": 21
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1a1f8386c325b5a6d1e5-ca290e84731716d7a878",
+          "file": "list-order.spec.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "restart.spec.js",
+      "file": "restart.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-14 UI + API: changes are still there after the app restarts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2965,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:30.864Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "35f9a91ed4aedb297971-237e021969e8c29b7d59",
+          "file": "restart.spec.js",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "title": "TC-18 UI: an empty library shows a message, and adding a bookmark replaces it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2086,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:34.747Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "35f9a91ed4aedb297971-c224afcc46cb6df2f38b",
+          "file": "restart.spec.js",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "TC-22 API: reset brings back the original 20 bookmarks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2239,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:36.855Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "35f9a91ed4aedb297971-f8c8b99dd8e8dddda982",
+          "file": "restart.spec.js",
+          "line": 155,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.js",
+      "file": "smoke.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "application is reachable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 566,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:39.145Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-81f4abb317d2ace8faa2",
+          "file": "smoke.spec.js",
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "website.spec.js",
+      "file": "website.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-01 UI: add a bookmark with a title and two tags",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 872,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:39.771Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-c7c800226f0928a2de83",
+          "file": "website.spec.js",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "TC-02 UI: a retrieved title is filled in and can be changed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 982,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:40.665Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-f140b0e073a14c22a331",
+          "file": "website.spec.js",
+          "line": 124,
+          "column": 1
+        },
+        {
+          "title": "TC-03 UI: a bookmark can be saved when no title is found",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1031,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:41.666Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-0298bdc75761266057ee",
+          "file": "website.spec.js",
+          "line": 155,
+          "column": 1
+        },
+        {
+          "title": "TC-15 UI: an empty URL is rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 692,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:42.729Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-18d2275a6b1e838979fe",
+          "file": "website.spec.js",
+          "line": 171,
+          "column": 1
+        },
+        {
+          "title": "TC-25 UI: a duplicate URL is rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 838,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:43.445Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-d2bc8a9cb9afdac61989",
+          "file": "website.spec.js",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "TC-06 UI: filter by tag, then clear the filter",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 832,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:44.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-77523f6c6adc09a1a577",
+          "file": "website.spec.js",
+          "line": 192,
+          "column": 1
+        },
+        {
+          "title": "TC-07 UI: search finds a title in any letter case",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 742,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:45.158Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-27cdc291f4c31e38f78e",
+          "file": "website.spec.js",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "title": "TC-07 UI: search finds a bookmark by its URL",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5676,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   8,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   8,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at expectShown (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js:43:3)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js:159:3",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js",
+                      "column": 3,
+                      "line": 43
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 41 |\u001b[39m \u001b[90m// Check WHICH bookmarks are on the page. Order is checked in list-order.spec.js\u001b[39m\n \u001b[90m 42 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m expectShown(page\u001b[33m,\u001b[39m ids) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 43 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m    |\u001b[39m   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mconst\u001b[39m cards \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByTestId(\u001b[35m/^bookmark-\\d+$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 45 |\u001b[39m     \u001b[36mconst\u001b[39m names \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m cards\u001b[33m.\u001b[39mevaluateAll((els) \u001b[33m=>\u001b[39m els\u001b[33m.\u001b[39mmap((el) \u001b[33m=>\u001b[39m el\u001b[33m.\u001b[39mdataset\u001b[33m.\u001b[39mtestid))\u001b[33m;\u001b[39m\n \u001b[90m 46 |\u001b[39m     \u001b[36mreturn\u001b[39m names\u001b[33m.\u001b[39mmap((name) \u001b[33m=>\u001b[39m \u001b[33mNumber\u001b[39m(name\u001b[33m.\u001b[39mreplace(\u001b[32m'bookmark-'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m''\u001b[39m)))\u001b[33m.\u001b[39msort((a\u001b[33m,\u001b[39m b) \u001b[33m=>\u001b[39m a \u001b[33m-\u001b[39m b)\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js",
+                        "column": 3,
+                        "line": 43
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   8,\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  41 | // Check WHICH bookmarks are on the page. Order is checked in list-order.spec.js\n  42 | async function expectShown(page, ids) {\n> 43 |   await expect.poll(async () => {\n     |   ^\n  44 |     const cards = page.getByTestId(/^bookmark-\\d+$/);\n  45 |     const names = await cards.evaluateAll((els) => els.map((el) => el.dataset.testid));\n  46 |     return names.map((name) => Number(name.replace('bookmark-', ''))).sort((a, b) => a - b);\n    at expectShown (C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js:43:3)\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js:159:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:45.918Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\website-TC-07-UI-search-finds-a-bookmark-by-its-URL\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\website-TC-07-UI-search-finds-a-bookmark-by-its-URL\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js",
+                    "column": 3,
+                    "line": 43
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-25d22ba75a3c99264f5c",
+          "file": "website.spec.js",
+          "line": 210,
+          "column": 1
+        },
+        {
+          "title": "TC-08 UI: search and tag filter work together",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:54.312Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-7ee6375daddf3d62b22b",
+          "file": "website.spec.js",
+          "line": 218,
+          "column": 1
+        },
+        {
+          "title": "TC-09 UI: no results shows a message, and Clear brings the list back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:56.546Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-c3d5c1a5628f8ec81de7",
+          "file": "website.spec.js",
+          "line": 232,
+          "column": 1
+        },
+        {
+          "title": "TC-10 UI: an edited title is still there after a refresh",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6210,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('bookmark-37')\nExpected substring: \u001b[32m\"tc10 \u001b[7mafter\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"tc10 \u001b[7mbeforehttps://example.com/tc10-1798047597817oldSaved 2026-12-23EditDelete\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('bookmark-37')\u001b[22m\n\u001b[2m    9 × locator resolved to <article class=\"card\" data-testid=\"bookmark-37\">…</article>\u001b[22m\n\u001b[2m      - unexpected value \"tc10 beforehttps://example.com/tc10-1798047597817oldSaved 2026-12-23EditDelete\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('bookmark-37')\nExpected substring: \u001b[32m\"tc10 \u001b[7mafter\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"tc10 \u001b[7mbeforehttps://example.com/tc10-1798047597817oldSaved 2026-12-23EditDelete\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('bookmark-37')\u001b[22m\n\u001b[2m    9 × locator resolved to <article class=\"card\" data-testid=\"bookmark-37\">…</article>\u001b[22m\n\u001b[2m      - unexpected value \"tc10 beforehttps://example.com/tc10-1798047597817oldSaved 2026-12-23EditDelete\"\u001b[22m\n\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js:198:22",
+                    "location": {
+                      "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js",
+                      "column": 22,
+                      "line": 198
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 196 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\n \u001b[90m 197 |\u001b[39m   \u001b[36mawait\u001b[39m expect(card)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 198 |\u001b[39m   \u001b[36mawait\u001b[39m expect(card)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'tc10 after'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 199 |\u001b[39m   expect((\u001b[36mawait\u001b[39m getOne(request\u001b[33m,\u001b[39m bookmark\u001b[33m.\u001b[39mid))\u001b[33m.\u001b[39mtitle)\u001b[33m.\u001b[39mtoBe(\u001b[32m'tc10 after'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 200 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 201 |\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js",
+                        "column": 22,
+                        "line": 198
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('bookmark-37')\nExpected substring: \u001b[32m\"tc10 \u001b[7mafter\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"tc10 \u001b[7mbeforehttps://example.com/tc10-1798047597817oldSaved 2026-12-23EditDelete\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('bookmark-37')\u001b[22m\n\u001b[2m    9 × locator resolved to <article class=\"card\" data-testid=\"bookmark-37\">…</article>\u001b[22m\n\u001b[2m      - unexpected value \"tc10 beforehttps://example.com/tc10-1798047597817oldSaved 2026-12-23EditDelete\"\u001b[22m\n\n\n  196 |   await page.reload();\n  197 |   await expect(card).toBeVisible();\n> 198 |   await expect(card).toContainText('tc10 after');\n      |                      ^\n  199 |   expect((await getOne(request, bookmark.id)).title).toBe('tc10 after');\n  200 | });\n  201 |\n    at C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js:198:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:39:57.392Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\website-TC-10-UI-an-edited-2d0db-still-there-after-a-refresh\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\test-results\\website-TC-10-UI-an-edited-2d0db-still-there-after-a-refresh\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\QA\\BookmarkManager\\qa-bookmark-manager-participant\\automation\\website.spec.js",
+                    "column": 22,
+                    "line": 198
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-97a07fa392dc6063732c",
+          "file": "website.spec.js",
+          "line": 265,
+          "column": 1
+        },
+        {
+          "title": "TC-11 UI: an edit with an invalid URL is rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1304,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:40:06.102Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-cdaf45943a410cfbf14f",
+          "file": "website.spec.js",
+          "line": 282,
+          "column": 1
+        },
+        {
+          "title": "TC-19 UI: cancelling an edit changes nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1064,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:40:08.213Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-0fcce2a8b060e7d2548c",
+          "file": "website.spec.js",
+          "line": 294,
+          "column": 1
+        },
+        {
+          "title": "TC-13 UI: confirming the delete removes the bookmark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 990,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:40:09.297Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f40305e0cf42b28aebd-3462a8412ce98fcf804b",
+          "file": "website.spec.js",
+          "line": 311,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T17:38:47.791Z",
+    "duration": 82838.033,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}

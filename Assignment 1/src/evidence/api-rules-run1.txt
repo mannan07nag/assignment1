@@ -1,0 +1,205 @@
+PS C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation> npm.cmd test -- api-rules
+npm notice run bookmark-qa-assignment@1.0.0 test
+npm notice run playwright test api-rules
+(node:24512) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:22888) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 1 api-rules.spec.js:40:1 › TC-04 API: tags are trimmed, lowercased and deduplicated (93ms)
+  x  2 api-rules.spec.js:53:1 › TC-07 API: search finds a bookmark by its URL (31ms)
+(node:23012) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  x  3 api-rules.spec.js:58:1 › TC-10 API: edit saves new values and keeps ID, date and position (129ms)
+(node:26500) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  x  4 api-rules.spec.js:88:1 › TC-16 API: invalid URLs are rejected and not saved (221ms)
+(node:4044) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 5 api-rules.spec.js:107:1 › TC-17 API: a duplicate URL is rejected and not saved (156ms)
+  ok 6 api-rules.spec.js:126:1 › TC-21 API: only an exact URL match counts as a duplicate (101ms)
+  ok 7 api-rules.spec.js:170:1 › TC-24 API: a deleted bookmark is gone (39ms)
+  x  8 api-rules.spec.js:188:1 › TC-26 API: tag filter is exact, ignores case and combines with search (47ms)
+
+
+  1) api-rules.spec.js:53:1 › TC-07 API: search finds a bookmark by its URL ────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   8,
+    - ]
+    + Array []
+
+      49 |
+      50 | test('TC-07 API: search finds a bookmark by its URL', async ({ request }) => {
+    > 51 |   expect(await listIds(request, '?q=sql-practice')).toEqual([8]);
+         |                                                     ^
+      52 | });
+      53 |
+      54 | test('TC-10 API: edit saves new values and keeps ID, date and position', async ({ request }) => {
+        at C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation\api-rules.spec.js:51:53
+
+  2) api-rules.spec.js:58:1 › TC-10 API: edit saves new values and keeps ID, date and position ─────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+    @@ -2,8 +2,8 @@
+        "createdAt": "2026-12-23T16:36:04.963Z",
+        "id": 26,
+        "tags": Array [
+          "edited",
+        ],
+    -   "title": "TC10 After",
+    +   "title": "TC10 Before",
+        "url": "https://example.com/tc10-edited-1798043765008",
+      }
+
+      61 |   expect(response.status()).toBe(200);
+      62 |
+    > 63 |   expect(await getOne(request, original.id)).toEqual({
+         |                                              ^
+      64 |     id: original.id,
+      65 |     createdAt: original.createdAt,
+      66 |     ...changes,
+        at C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation\api-rules.spec.js:63:46
+
+  3) api-rules.spec.js:88:1 › TC-16 API: invalid URLs are rejected and not saved ───────────────────
+
+    Error: URL value: ""
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      76 |     const label = `URL value: ${JSON.stringify(url)}`;
+      77 |     const response = await add(request, { url, title: 'TC16 Invalid', tags: [] });
+    > 78 |     expect.soft(response.status(), label).toBe(400);
+         |                                           ^
+      79 |     const body = await response.json();
+      80 |     expect.soft(body.error?.code, label).toBe('VALIDATION_ERROR');
+      81 |     expect.soft(body.error?.message, label).toBeTruthy();
+        at C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation\api-rules.spec.js:78:43
+
+    Error: URL value: ""
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "VALIDATION_ERROR"
+    Received: undefined
+
+      78 |     expect.soft(response.status(), label).toBe(400);
+      79 |     const body = await response.json();
+    > 80 |     expect.soft(body.error?.code, label).toBe('VALIDATION_ERROR');
+         |                                          ^
+      81 |     expect.soft(body.error?.message, label).toBeTruthy();
+      82 |   }
+      83 |   expect(await listIds(request)).toEqual(before);
+        at C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation\api-rules.spec.js:80:42
+
+    Error: URL value: ""
+
+    expect(received).toBeTruthy()
+
+    Received: undefined
+
+      79 |     const body = await response.json();
+      80 |     expect.soft(body.error?.code, label).toBe('VALIDATION_ERROR');
+    > 81 |     expect.soft(body.error?.message, label).toBeTruthy();
+         |                                             ^
+      82 |   }
+      83 |   expect(await listIds(request)).toEqual(before);
+      84 | });
+        at C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation\api-rules.spec.js:81:45
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+    @@ -17,6 +17,7 @@
+        16,
+        17,
+        18,
+        19,
+        20,
+    +   28,
+      ]
+
+      81 |     expect.soft(body.error?.message, label).toBeTruthy();
+      82 |   }
+    > 83 |   expect(await listIds(request)).toEqual(before);
+         |                                  ^
+      84 | });
+      85 |
+      86 | test('TC-17 API: a duplicate URL is rejected and not saved', async ({ request }) => {
+        at C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation\api-rules.spec.js:83:34
+
+  4) api-rules.spec.js:188:1 › TC-26 API: tag filter is exact, ignores case and combines with search
+
+    Error: tag API
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 1
+
+    - Array [
+    -   2,
+    -   6,
+    -   12,
+    -   19,
+    - ]
+    + Array []
+
+      127 |
+      128 | test('TC-26 API: tag filter is exact, ignores case and combines with search', async ({ request }) => {
+    > 129 |   expect.soft(sorted(await listIds(request, '?tag=%20API%20')), 'tag API').toEqual([2, 6, 12, 19]);
+          |                                                                            ^
+      130 |   expect.soft(await listIds(request, '?tag=ap'), 'part of a tag').toEqual([]);
+      131 |   expect.soft(await listIds(request, '?q=GUIDE&tag=QA'), 'search and tag').toEqual([1]);
+      132 |
+        at C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation\api-rules.spec.js:129:76
+
+    Error: search and tag
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   1,
+    - ]
+    + Array []
+
+      129 |   expect.soft(sorted(await listIds(request, '?tag=%20API%20')), 'tag API').toEqual([2, 6, 12, 19]);
+      130 |   expect.soft(await listIds(request, '?tag=ap'), 'part of a tag').toEqual([]);
+    > 131 |   expect.soft(await listIds(request, '?q=GUIDE&tag=QA'), 'search and tag').toEqual([1]);
+          |                                                                            ^
+      132 |
+      133 |   const repeated = await request.get(`${API}?q=a&q=b`);
+      134 |   expect(repeated.status()).toBe(400);
+        at C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation\api-rules.spec.js:131:76
+
+  4 failed
+    api-rules.spec.js:53:1 › TC-07 API: search finds a bookmark by its URL ─────────────────────────
+    api-rules.spec.js:58:1 › TC-10 API: edit saves new values and keeps ID, date and position ──────
+    api-rules.spec.js:88:1 › TC-16 API: invalid URLs are rejected and not saved ────────────────────
+    api-rules.spec.js:188:1 › TC-26 API: tag filter is exact, ignores case and combines with search
+  4 passed (10.6s)
+
+To open last HTML report run:
+
+  npx playwright show-report
+
+PS C:\QA\BookmarkManager\qa-bookmark-manager-participant\automation>

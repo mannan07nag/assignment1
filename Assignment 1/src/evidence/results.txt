@@ -1,0 +1,59 @@
+=== TEST RESULTS ===
+
+TC-15 (FR09) Empty URL: PASS (manual), 23 Dec 2026, 20:06 IST
+Message: "Enter a valid HTTP or HTTPS URL." Count stayed at 20.
+Evidence: TC-15-FR09-empty-url-pass.png
+
+TC-25 (FR10, FR11) Duplicate URL: PASS (manual), 23 Dec 2026, 20:09 IST
+Message: "This URL is already saved. Edit the existing bookmark or use another URL." Count stayed at 20.
+Evidence: TC-25-FR10-duplicate-pass.png
+
+TC-05 (FR03) List order: FAIL (automated, API and UI), 23 Dec 2026, 20:56 IST
+Expected 20 to 1, received 1 to 20. Confirms DEF-01.
+Test file: list-order.spec.js
+
+TC-12 (FR07) Cancel and Esc keep the bookmark: FAIL (automated, UI), 23 Dec 2026, 21:56 IST
+Expected the bookmark to stay (200), received 404 after both Cancel and Esc. Confirms DEF-03.
+Test file: delete-cancel.spec.js
+
+API test run 1: 4 passed, 4 failed, 23 Dec 2026, about 22:06 IST
+Test file: api-rules.spec.js
+Evidence: api-rules-run1.txt
+TC-04 (FR02) Messy tags are cleaned up: PASS (automated, API)
+TC-07 (FR05) Search by URL: FAIL (automated, API). Confirms DEF-02.
+TC-10 (FR03, FR06) Edit a bookmark: FAIL (automated, API). URL and tags were saved, but the title was not. Confirms DEF-04.
+TC-16 (FR09) Invalid URLs rejected: FAIL (automated, API). An empty URL was accepted (201) and saved. The other 6 invalid values were rejected. Confirms DEF-05.
+TC-17 (FR10) Duplicate URL rejected: PASS (automated, API)
+TC-21 (FR10) Only an exact URL match is a duplicate: PASS (automated, API)
+TC-24 (FR07) Deleted bookmark is gone: PASS (automated, API)
+TC-26 (FR04, FR05) Tag filter: FAIL (automated, API). Tags in capitals found nothing. Confirms DEF-06.
+
+Full run 1 after reset: 8 failed, 5 passed, 23 Dec 2026, 22:19 IST
+All 8 failures match DEF-01 to DEF-06.
+Evidence: all-tests-run1.txt
+
+
+=== SETUP AND TEST PROBLEMS (not website bugs) ===
+
+1. Playwright browser install stuck at 100% on Node v26.15.1
+Node 22.23.2 needs admin approval.
+Workaround: Set channel to 'chrome' in playwright.config.js to use the installed Chrome.
+Result: Example test passed on Node v26.15.1, 23 Dec 2026, 20:47 IST
+
+2. Reset failed with "Database is in use or has a stale lock"
+Cause: The PowerShell window was closed without stopping the app.
+Fix: Checked the app had stopped, removed only data\challenge.sqlite.lock, then reset.
+Result: Reset and start worked.
+
+3. First run of delete-cancel.spec.js failed because of the script
+Error: strict mode violation, the Delete locator matched 2 buttons.
+Cause: AI-written locator /delete/i also matched the Edit button, because the test bookmark title contains "Delete".
+Fix: Changed the locator to /^delete/i and reran.
+Result: Fixed. The test now fails only because of DEF-03.
+Use in: 03-automation.md (Troubleshooting, Code Review), 05-review.md (AI errors)
+
+4. Full run 1 used 4 workers on one shared database
+Risk: Tests running at the same time could affect each other. No wrong results were seen in this run.
+Fix: Set workers to 1 in playwright.config.js.
+Result: [FILL IN after the next full run]
+Use in: 03-automation.md (Design Decisions)

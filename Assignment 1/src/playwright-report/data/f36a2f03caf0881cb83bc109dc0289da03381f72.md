@@ -1,0 +1,326 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: B
+      - generic [ref=e5]: Bookmark Library
+    - generic [ref=e6]: LOCAL WORKSPACE
+  - main [ref=e7]:
+    - generic [ref=e8]:
+      - paragraph [ref=e9]: YOUR PERSONAL COLLECTION
+      - heading "Good links. All together." [level=1] [ref=e10]
+      - paragraph [ref=e11]: Save useful resources, add a little context, and find them when you need them.
+    - generic [ref=e12]:
+      - complementary [ref=e13]:
+        - generic [ref=e14]:
+          - paragraph [ref=e15]: SAVE SOMETHING USEFUL
+          - heading "Add a bookmark" [level=2] [ref=e16]
+          - generic [ref=e17]:
+            - generic [ref=e18]: URL required
+            - textbox "URL required" [ref=e19]:
+              - /placeholder: https://example.com/qa-guide
+            - generic [ref=e20]: A complete HTTP or HTTPS address.
+            - generic [ref=e21]: Title optional
+            - textbox "Title optional" [ref=e22]:
+              - /placeholder: Give this link a useful name
+            - button "Retrieve page title" [ref=e23] [cursor=pointer]
+            - generic [ref=e24]: Tags optional
+            - textbox "Tags optional" [ref=e25]:
+              - /placeholder: qa, learning
+            - generic [ref=e26]: Separate tags with commas.
+            - button "Save bookmark" [ref=e28] [cursor=pointer]
+        - paragraph [ref=e29]:
+          - text: Your library stays on this computer.
+          - text: Title retrieval uses local training examples.
+      - region "Your bookmarks" [ref=e30]:
+        - generic [ref=e31]:
+          - heading "Your bookmarks" [level=2] [ref=e32]
+          - generic [ref=e33]: 21 bookmarks
+        - generic [ref=e34]:
+          - generic [ref=e35]:
+            - generic [ref=e36]: Search title or URL
+            - searchbox "Search title or URL" [ref=e37]
+          - generic [ref=e38]:
+            - generic [ref=e39]: Filter by tag
+            - combobox "Filter by tag" [ref=e40]
+          - button "Apply" [ref=e41] [cursor=pointer]
+          - button "Clear" [ref=e42] [cursor=pointer]
+        - generic [ref=e43]:
+          - article [ref=e44]:
+            - generic [ref=e45]:
+              - heading "QA Guide" [level=3] [ref=e46]:
+                - link "QA Guide" [ref=e47] [cursor=pointer]:
+                  - /url: https://example.com/qa-guide
+              - paragraph [ref=e48]: https://example.com/qa-guide
+              - generic [ref=e49]:
+                - generic [ref=e50]: qa
+                - generic [ref=e51]: learning
+              - generic [ref=e52]: Saved 2026-01-01
+            - generic [ref=e53]:
+              - button "Edit QA Guide" [ref=e54] [cursor=pointer]: Edit
+              - button "Delete QA Guide" [ref=e55] [cursor=pointer]: Delete
+          - article [ref=e56]:
+            - generic [ref=e57]:
+              - heading "Service Testing" [level=3] [ref=e58]:
+                - link "Service Testing" [ref=e59] [cursor=pointer]:
+                  - /url: https://example.org/api-handbook
+              - paragraph [ref=e60]: https://example.org/api-handbook
+              - generic [ref=e61]:
+                - generic [ref=e62]: api
+                - generic [ref=e63]: qa
+              - generic [ref=e64]: Saved 2026-01-02
+            - generic [ref=e65]:
+              - button "Edit Service Testing" [ref=e66] [cursor=pointer]: Edit
+              - button "Delete Service Testing" [ref=e67] [cursor=pointer]: Delete
+          - article [ref=e68]:
+            - generic [ref=e69]:
+              - heading "Design Notebook" [level=3] [ref=e70]:
+                - link "Design Notebook" [ref=e71] [cursor=pointer]:
+                  - /url: https://example.net/design-notes
+              - paragraph [ref=e72]: https://example.net/design-notes
+              - generic [ref=e73]:
+                - generic [ref=e74]: design
+                - generic [ref=e75]: learning
+              - generic [ref=e76]: Saved 2026-01-03
+            - generic [ref=e77]:
+              - button "Edit Design Notebook" [ref=e78] [cursor=pointer]: Edit
+              - button "Delete Design Notebook" [ref=e79] [cursor=pointer]: Delete
+          - article [ref=e80]:
+            - generic [ref=e81]:
+              - heading "Inclusive Interfaces" [level=3] [ref=e82]:
+                - link "Inclusive Interfaces" [ref=e83] [cursor=pointer]:
+                  - /url: https://example.com/accessibility
+              - paragraph [ref=e84]: https://example.com/accessibility
+              - generic [ref=e85]:
+                - generic [ref=e86]: web
+                - generic [ref=e87]: qa
+              - generic [ref=e88]: Saved 2026-01-04
+            - generic [ref=e89]:
+              - button "Edit Inclusive Interfaces" [ref=e90] [cursor=pointer]: Edit
+              - button "Delete Inclusive Interfaces" [ref=e91] [cursor=pointer]: Delete
+          - article [ref=e92]:
+            - generic [ref=e93]:
+              - heading "Test Case Design Essentials" [level=3] [ref=e94]:
+                - link "Test Case Design Essentials" [ref=e95] [cursor=pointer]:
+                  - /url: https://example.org/test-case-design
+              - paragraph [ref=e96]: https://example.org/test-case-design
+              - generic [ref=e97]:
+                - generic [ref=e98]: qa
+                - generic [ref=e99]: learning
+                - generic [ref=e100]: planning
+              - generic [ref=e101]: Saved 2026-01-05
+            - generic [ref=e102]:
+              - button "Edit Test Case Design Essentials" [ref=e103] [cursor=pointer]: Edit
+              - button "Delete Test Case Design Essentials" [ref=e104] [cursor=pointer]: Delete
+          - article [ref=e105]:
+            - generic [ref=e106]:
+              - heading "REST API Patterns" [level=3] [ref=e107]:
+                - link "REST API Patterns" [ref=e108] [cursor=pointer]:
+                  - /url: https://example.net/rest-api-patterns
+              - paragraph [ref=e109]: https://example.net/rest-api-patterns
+              - generic [ref=e110]:
+                - generic [ref=e111]: api
+                - generic [ref=e112]: development
+              - generic [ref=e113]: Saved 2026-01-06
+            - generic [ref=e114]:
+              - button "Edit REST API Patterns" [ref=e115] [cursor=pointer]: Edit
+              - button "Delete REST API Patterns" [ref=e116] [cursor=pointer]: Delete
+          - article [ref=e117]:
+            - generic [ref=e118]:
+              - heading "Browser Automation Basics" [level=3] [ref=e119]:
+                - link "Browser Automation Basics" [ref=e120] [cursor=pointer]:
+                  - /url: https://example.com/browser-automation
+              - paragraph [ref=e121]: https://example.com/browser-automation
+              - generic [ref=e122]:
+                - generic [ref=e123]: automation
+                - generic [ref=e124]: web
+                - generic [ref=e125]: qa
+              - generic [ref=e126]: Saved 2026-01-07
+            - generic [ref=e127]:
+              - button "Edit Browser Automation Basics" [ref=e128] [cursor=pointer]: Edit
+              - button "Delete Browser Automation Basics" [ref=e129] [cursor=pointer]: Delete
+          - article [ref=e130]:
+            - generic [ref=e131]:
+              - heading "SQLite Query Practice" [level=3] [ref=e132]:
+                - link "SQLite Query Practice" [ref=e133] [cursor=pointer]:
+                  - /url: https://example.org/sql-practice
+              - paragraph [ref=e134]: https://example.org/sql-practice
+              - generic [ref=e135]:
+                - generic [ref=e136]: database
+                - generic [ref=e137]: learning
+              - generic [ref=e138]: Saved 2026-01-08
+            - generic [ref=e139]:
+              - button "Edit SQLite Query Practice" [ref=e140] [cursor=pointer]: Edit
+              - button "Delete SQLite Query Practice" [ref=e141] [cursor=pointer]: Delete
+          - article [ref=e142]:
+            - generic [ref=e143]:
+              - heading "Keyboard Navigation Checklist" [level=3] [ref=e144]:
+                - link "Keyboard Navigation Checklist" [ref=e145] [cursor=pointer]:
+                  - /url: https://example.net/keyboard-navigation
+              - paragraph [ref=e146]: https://example.net/keyboard-navigation
+              - generic [ref=e147]:
+                - generic [ref=e148]: accessibility
+                - generic [ref=e149]: web
+              - generic [ref=e150]: Saved 2026-01-09
+            - generic [ref=e151]:
+              - button "Edit Keyboard Navigation Checklist" [ref=e152] [cursor=pointer]: Edit
+              - button "Delete Keyboard Navigation Checklist" [ref=e153] [cursor=pointer]: Delete
+          - article [ref=e154]:
+            - generic [ref=e155]:
+              - heading "Synthetic Data Recipes" [level=3] [ref=e156]:
+                - link "Synthetic Data Recipes" [ref=e157] [cursor=pointer]:
+                  - /url: https://example.com/test-data-recipes
+              - paragraph [ref=e158]: https://example.com/test-data-recipes
+              - generic [ref=e159]:
+                - generic [ref=e160]: qa
+                - generic [ref=e161]: database
+              - generic [ref=e162]: Saved 2026-01-10
+            - generic [ref=e163]:
+              - button "Edit Synthetic Data Recipes" [ref=e164] [cursor=pointer]: Edit
+              - button "Delete Synthetic Data Recipes" [ref=e165] [cursor=pointer]: Delete
+          - article [ref=e166]:
+            - generic [ref=e167]:
+              - heading "Responsive Layout Workshop" [level=3] [ref=e168]:
+                - link "Responsive Layout Workshop" [ref=e169] [cursor=pointer]:
+                  - /url: https://example.org/css-layouts
+              - paragraph [ref=e170]: https://example.org/css-layouts
+              - generic [ref=e171]:
+                - generic [ref=e172]: design
+                - generic [ref=e173]: web
+              - generic [ref=e174]: Saved 2026-01-11
+            - generic [ref=e175]:
+              - button "Edit Responsive Layout Workshop" [ref=e176] [cursor=pointer]: Edit
+              - button "Delete Responsive Layout Workshop" [ref=e177] [cursor=pointer]: Delete
+          - article [ref=e178]:
+            - generic [ref=e179]:
+              - heading "API Error Handling" [level=3] [ref=e180]:
+                - link "API Error Handling" [ref=e181] [cursor=pointer]:
+                  - /url: https://example.net/api-errors
+              - paragraph [ref=e182]: https://example.net/api-errors
+              - generic [ref=e183]:
+                - generic [ref=e184]: api
+                - generic [ref=e185]: qa
+              - generic [ref=e186]: Saved 2026-01-12
+            - generic [ref=e187]:
+              - button "Edit API Error Handling" [ref=e188] [cursor=pointer]: Edit
+              - button "Delete API Error Handling" [ref=e189] [cursor=pointer]: Delete
+          - article [ref=e190]:
+            - generic [ref=e191]:
+              - heading "Release Readiness Checklist" [level=3] [ref=e192]:
+                - link "Release Readiness Checklist" [ref=e193] [cursor=pointer]:
+                  - /url: https://example.com/release-checklist
+              - paragraph [ref=e194]: https://example.com/release-checklist
+              - generic [ref=e195]:
+                - generic [ref=e196]: planning
+                - generic [ref=e197]: qa
+              - generic [ref=e198]: Saved 2026-01-13
+            - generic [ref=e199]:
+              - button "Edit Release Readiness Checklist" [ref=e200] [cursor=pointer]: Edit
+              - button "Delete Release Readiness Checklist" [ref=e201] [cursor=pointer]: Delete
+          - article [ref=e202]:
+            - generic [ref=e203]:
+              - heading "Everyday Git Workflows" [level=3] [ref=e204]:
+                - link "Everyday Git Workflows" [ref=e205] [cursor=pointer]:
+                  - /url: https://example.org/git-workflows
+              - paragraph [ref=e206]: https://example.org/git-workflows
+              - generic [ref=e207]:
+                - generic [ref=e208]: development
+                - generic [ref=e209]: learning
+              - generic [ref=e210]: Saved 2026-01-14
+            - generic [ref=e211]:
+              - button "Edit Everyday Git Workflows" [ref=e212] [cursor=pointer]: Edit
+              - button "Delete Everyday Git Workflows" [ref=e213] [cursor=pointer]: Delete
+          - article [ref=e214]:
+            - generic [ref=e215]:
+              - heading "Performance Testing Notes" [level=3] [ref=e216]:
+                - link "Performance Testing Notes" [ref=e217] [cursor=pointer]:
+                  - /url: https://example.net/performance-notes
+              - paragraph [ref=e218]: https://example.net/performance-notes
+              - generic [ref=e219]:
+                - generic [ref=e220]: performance
+                - generic [ref=e221]: qa
+              - generic [ref=e222]: Saved 2026-01-15
+            - generic [ref=e223]:
+              - button "Edit Performance Testing Notes" [ref=e224] [cursor=pointer]: Edit
+              - button "Delete Performance Testing Notes" [ref=e225] [cursor=pointer]: Delete
+          - article [ref=e226]:
+            - generic [ref=e227]:
+              - heading "Safe Input Handling" [level=3] [ref=e228]:
+                - link "Safe Input Handling" [ref=e229] [cursor=pointer]:
+                  - /url: https://example.com/secure-input
+              - paragraph [ref=e230]: https://example.com/secure-input
+              - generic [ref=e231]:
+                - generic [ref=e232]: security
+                - generic [ref=e233]: development
+              - generic [ref=e234]: Saved 2026-01-16
+            - generic [ref=e235]:
+              - button "Edit Safe Input Handling" [ref=e236] [cursor=pointer]: Edit
+              - button "Delete Safe Input Handling" [ref=e237] [cursor=pointer]: Delete
+          - article [ref=e238]:
+            - generic [ref=e239]:
+              - heading "Regression Automation Strategy" [level=3] [ref=e240]:
+                - link "Regression Automation Strategy" [ref=e241] [cursor=pointer]:
+                  - /url: https://example.org/regression-suite
+              - paragraph [ref=e242]: https://example.org/regression-suite
+              - generic [ref=e243]:
+                - generic [ref=e244]: automation
+                - generic [ref=e245]: qa
+                - generic [ref=e246]: planning
+              - generic [ref=e247]: Saved 2026-01-17
+            - generic [ref=e248]:
+              - button "Edit Regression Automation Strategy" [ref=e249] [cursor=pointer]: Edit
+              - button "Delete Regression Automation Strategy" [ref=e250] [cursor=pointer]: Delete
+          - article [ref=e251]:
+            - generic [ref=e252]:
+              - heading "Design Systems Field Guide" [level=3] [ref=e253]:
+                - link "Design Systems Field Guide" [ref=e254] [cursor=pointer]:
+                  - /url: https://example.net/design-systems
+              - paragraph [ref=e255]: https://example.net/design-systems
+              - generic [ref=e256]:
+                - generic [ref=e257]: design
+                - generic [ref=e258]: accessibility
+              - generic [ref=e259]: Saved 2026-01-18
+            - generic [ref=e260]:
+              - button "Edit Design Systems Field Guide" [ref=e261] [cursor=pointer]: Edit
+              - button "Delete Design Systems Field Guide" [ref=e262] [cursor=pointer]: Delete
+          - article [ref=e263]:
+            - generic [ref=e264]:
+              - heading "Service Contract Checks" [level=3] [ref=e265]:
+                - link "Service Contract Checks" [ref=e266] [cursor=pointer]:
+                  - /url: https://example.com/contract-checks
+              - paragraph [ref=e267]: https://example.com/contract-checks
+              - generic [ref=e268]:
+                - generic [ref=e269]: api
+                - generic [ref=e270]: automation
+              - generic [ref=e271]: Saved 2026-01-19
+            - generic [ref=e272]:
+              - button "Edit Service Contract Checks" [ref=e273] [cursor=pointer]: Edit
+              - button "Delete Service Contract Checks" [ref=e274] [cursor=pointer]: Delete
+          - article [ref=e275]:
+            - generic [ref=e276]:
+              - heading "Research Reading List" [level=3] [ref=e277]:
+                - link "Research Reading List" [ref=e278] [cursor=pointer]:
+                  - /url: https://example.org/research-journal
+              - paragraph [ref=e279]: https://example.org/research-journal
+              - generic [ref=e280]:
+                - generic [ref=e281]: research
+                - generic [ref=e282]: learning
+              - generic [ref=e283]: Saved 2026-01-20
+            - generic [ref=e284]:
+              - button "Edit Research Reading List" [ref=e285] [cursor=pointer]: Edit
+              - button "Delete Research Reading List" [ref=e286] [cursor=pointer]: Delete
+          - article [ref=e287]:
+            - generic [ref=e288]:
+              - heading "tc10 before" [level=3] [ref=e289]:
+                - link "tc10 before" [ref=e290] [cursor=pointer]:
+                  - /url: https://example.com/tc10-1798047597817
+              - paragraph [ref=e291]: https://example.com/tc10-1798047597817
+              - generic [ref=e293]: old
+              - generic [ref=e294]: Saved 2026-12-23
+            - generic [ref=e295]:
+              - button "Edit tc10 before" [ref=e296] [cursor=pointer]: Edit
+              - button "Delete tc10 before" [ref=e297] [cursor=pointer]: Delete
+  - contentinfo [ref=e298]: Bookmark Manager · QA learning workspace
+```
