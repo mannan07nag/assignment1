@@ -50,7 +50,7 @@ These are estimates.
 
 ## Demo Video
 
-[ADD VIDEO LINK]
+[Watch the demo (5 minutes 33 seconds)](https://nagarro-my.sharepoint.com/:v:/p/mannan_choudhary/IQD7vWN7mXfWQr6PDI088e6YART4Rys9gua1Az_kFU9an4E?e=sAdZzm)
 
 ## Submission Links
 
