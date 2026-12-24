@@ -1,7 +1,5 @@
 # Reflection: Personal Bookmark Manager
 
-> DRAFT. Complete every **[YOU]** item and remove this note before submission.
-
 ## AI Usage Summary
 
 I used Claude throughout the assignment.
@@ -21,36 +19,38 @@ I used Claude throughout the assignment.
 
 ## Approximate SDLC Time
 
+These are estimates.
+
 | Phase | Time |
 |---|---|
-| Setup, including the Node.js and browser problems | [YOU] |
-| Planning and requirements | [YOU] |
-| Test design | [YOU] |
-| Automation, including corrections | [YOU] |
-| Execution, defects and retests | [YOU] |
-| Review, documents and demo | [YOU] |
+| Setup, including the Node.js and browser problems | 1 hour |
+| Planning and requirements | 0.5 hours |
+| Test design | 0.5 hours |
+| Automation, including corrections | 2.5 hours |
+| Execution, defects and retests | 2 hours |
+| Review, documents and demo | 1.5 hours before the demo |
 
 ## Human Judgment
 
-1. **Using the installed Chrome instead of waiting for administrator approval.** [YOU: why this mattered, or replace it with another decision]
-2. **Checking an edited title again after refreshing the page.** This showed that the page reports a change that was never saved. [YOU: why this mattered, or replace it]
-3. [YOU: a third decision and why it mattered, for example how you chose a defect's severity]
+1. **Finding another way to continue instead of waiting for administrator approval.** Installing the recommended Node.js version needed approval. I asked for an alternative, and using the installed Chrome let the work continue the same evening.
+2. **Checking the GitLab README before submitting.** The guides disagreed about the folders. The README settled where each file belongs, and showed that only the six documents are read, so the key evidence was added to them.
+3. **Keeping DEF-03 as Critical.** Users lose data after choosing not to delete, which is the opposite of what they asked for.
 
 ## What You Would Do Differently
 
 - Install the recommended Node.js version before starting.
 - Put shared helper code in one file from the beginning.
-- [YOU: your own point about prompts, tests or workflow]
+- Read the test code as it is written, instead of learning to explain it at the end.
 
 ## Self-Assessment
 
-- **Strengths:** [YOU]
-- **Gaps:** [YOU]
-- **Confidence in explaining the tests (1 to 5):** [YOU]
+- **Strengths:** Careful manual testing and keeping evidence for each finding.
+- **Gaps:** Explaining Playwright code.
+- **Confidence in explaining the tests (1 to 5):** 2, before going through the code for the demo
 
 ## Demo Video
 
-[YOU: link to the 5-8 minute video]
+[ADD VIDEO LINK]
 
 ## Submission Links
 
@@ -64,9 +64,7 @@ I used Claude throughout the assignment.
 
 ## Declaration
 
-[YOU: keep this section only if every statement is true]
-
-- This submission reflects work I actually carried out. An AI assistant drafted the test code and documents, and I ran the tests and reviewed the results.
+- This submission reflects work I actually carried out. An AI assistant drafted the test code and documents, I ran the tests on the supplied application, and I confirmed the statements about my own work.
 - All reported results come from real runs against the supplied application in challenge mode.
 - Title retrieval is simulated by the application. No external website was contacted.
 - Known limitations are listed in [04-execution.md](04-execution.md) and [05-review.md](05-review.md).

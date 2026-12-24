@@ -1,7 +1,5 @@
 # Planning: Personal Bookmark Manager
 
-> DRAFT. Complete every **[YOU]** item and remove this note before submission.
-
 ## Problem Understanding
 
 **Users and problem:** People save useful web links but struggle to find them later. The application lets a single user save, tag, list, search, filter, edit and delete bookmarks.
@@ -129,8 +127,8 @@ Sources: REQUIREMENTS.md (approved expected behavior) and API.md (REST contract)
 - **Assistant and context supplied:** Claude Opus 5.6, with the assignment guide, FAQs, best practices guide and submission guide.
 - **Prompt:** "Here are the project details. Help me make the project and guide me step by step."
 - **Relevant response:** Drafted this plan with 18 candidate cases, and flagged a conflict between the two guides on repository structure.
-- **Decision and rationale:** Accepted as a first draft, to be corrected once the starter package was available. [YOU: why, in one sentence]
-- **What I checked and the result:** [YOU: what you compared with the guide, and what you found]
+- **Decision and rationale:** Accepted as a first draft, to be corrected once the starter package was available. It marked unknown rules as open items instead of guessing them.
+- **What I checked and the result:** The guides disagreed about where the project belongs. I checked the README in the GitLab repository, which settled it: documents in `docs/`, everything else in `src/`.
 - **Related evidence:** The Requirement Breakdown and Questions and answers sections of this document
 
 ### E-planning-02
@@ -139,8 +137,8 @@ Sources: REQUIREMENTS.md (approved expected behavior) and API.md (REST contract)
 - **Assistant and context supplied:** Claude Opus 5.6, with REQUIREMENTS.md, API.md, README.md, the setup guide, the submission checklist, the seed data and VERIFICATION.md.
 - **Prompt:** Supplied the package documents in response to the open items in the draft plan (no separate prompt text).
 - **Relevant response:** Filled in the rules for FR01-FR11, and pointed out that all three simulated-title URLs already exist in the seed data.
-- **Decision and rationale:** Accepted. [YOU: why, in one sentence]
-- **What I checked and the result:** [YOU: what you compared with REQUIREMENTS.md, and what you found]
+- **Decision and rationale:** Accepted. Each rule names its source, so it can be checked.
+- **What I checked and the result:** I ran the tests based on these rules. On 24 December 2026 the assistant also compared TC-08, TC-12 and TC-21 with REQUIREMENTS.md, and they matched. I did not compare every rule separately myself.
 - **Related evidence:** The Requirement Breakdown and Questions and answers sections of this document
 
 ## Planning Outcome

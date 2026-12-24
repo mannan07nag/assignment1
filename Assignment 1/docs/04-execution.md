@@ -1,7 +1,5 @@
 # Execution: Personal Bookmark Manager
 
-> DRAFT. Complete every **[YOU]** item and remove this note before submission.
-
 ## Execution Environment
 
 | Item | Value |
@@ -26,34 +24,34 @@ Evidence for every row: [console.log](../src/reports/console.log), [results.json
 
 ### Results by case (automated)
 
-| Case | Requirement | Expected | Actual | Status | Defect |
-|---|---|---|---|---|---|
-| TC-01 | FR01, FR02 | Bookmark is shown with title `TC01 Notes` and tags `alpha`, `beta`. API GET returns the same values. (List position is checked in TC-05.) | As expected | Pass | - |
-| TC-02 | FR01 | Title fills with `API Handbook` and stays editable. The bookmark is saved as `My Handbook`. | As expected | Pass | - |
-| TC-03 | FR01, FR11 | Message is exactly `Page title unavailable. You can enter a title yourself.` Save succeeds, the URL is the label, and the API returns title as an empty string. | As expected | Pass | - |
-| TC-04 | FR02 | 201. Stored tags are exactly `qa` and `learning`, with no blanks or duplicates. | As expected | Pass | - |
-| TC-05 | FR03 | Both show IDs 20 to 1 in descending order. | Oldest first, IDs 1 to 20, in both UI and API | Fail | DEF-01 |
-| TC-06 | FR04 | Only bookmarks 19, 12, 6, 2 are shown, in that order. Clearing shows all 20. | As expected | Pass | - |
-| TC-07 | FR05 | Each search returns only bookmark 8. The URL search is checked in both the UI and the API. | The title search works. The URL search finds nothing in the UI or API | Fail | DEF-02 |
-| TC-08 | FR04, FR05 | Search alone shows 3, 5, 18. Both together show only 3 and 5. | As expected | Pass | - |
-| TC-09 | FR05, FR11 | A no-results message is shown with no bookmark cards. Clearing shows all 20. | As expected | Pass | - |
-| TC-10 | FR03, FR06 | New values are stored. `id`, `createdAt` and list position are unchanged. The new title is still shown after the refresh. | The new URL and tags are saved, but the title returns to its old value | Fail | DEF-04 |
-| TC-11 | FR06, FR09 | Clear URL error is shown. API GET shows the bookmark unchanged. | As expected | Pass | - |
-| TC-12 | FR07 | Each time the dialog closes, the bookmark remains and no DELETE request is sent. | The bookmark is deleted after both Cancel and Escape | Fail | DEF-03 |
-| TC-13 | FR07 | The bookmark leaves the list, the original 20 remain, and API GET for its ID returns 404. | As expected | Pass | - |
-| TC-14 | FR05, FR08 | Both changes remain, with the same IDs and `createdAt` values. | As expected | Pass | - |
-| TC-15 | FR09 | Clear URL error is shown. The list and API still hold 20 bookmarks. | As expected | Pass | - |
-| TC-16 | FR09 | Each returns 400 with code `VALIDATION_ERROR` and a non-empty message. Still 20 bookmarks. | The empty URL is accepted (201) and saved. The other six values are rejected correctly | Fail | DEF-05 |
-| TC-17 | FR10 | 409 with code `DUPLICATE_URL`. Nothing new is saved. | As expected | Pass | - |
-| TC-18 | FR11 | An empty-library message is shown. After saving, it is replaced by the new bookmark. | As expected | Pass | - |
-| TC-19 | FR06 | The list and API GET show the bookmark unchanged. | As expected | Pass | - |
-| TC-20 | FR11 | Smaller: 201. Larger: 413 with code `BODY_TOO_LARGE`, and it is not stored. | As expected | Pass | - |
-| TC-21 | FR10 | Variants: 201 each. Own URL: 200. Another record's URL: 409, with that bookmark's URL unchanged. | As expected | Pass | - |
-| TC-22 | FR08 | Exactly the 20 records in `synthetic-data.json` are returned, including IDs and timestamps. | As expected | Pass | - |
-| TC-23 | FR06 | 200. Title becomes `API Handbook` and tags become an empty list. | Tags are cleared, but the title is not changed to API Handbook | Fail | DEF-04 |
-| TC-24 | FR07 | 204 with an empty body, then 404 `NOT_FOUND` for both later requests. | As expected | Pass | - |
-| TC-25 | FR10, FR11 | An actionable duplicate message is shown. Still 20 bookmarks. | As expected | Pass | - |
-| TC-26 | FR02, FR04, FR05 | 1: IDs 19, 12, 6, 2. 2: empty list. 3: ID 1 only. 4: 400 `VALIDATION_ERROR`. | Tags in capitals find nothing. The part-tag and repeated-parameter checks are correct | Fail | DEF-06 |
+| Case | Expected | Actual | Status |
+|---|---|---|---|
+| TC-01 | Bookmark is shown with title `TC01 Notes` and tags `alpha`, `beta`. API GET returns the same values. (List position is checked in TC-05.) | As expected | Pass |
+| TC-02 | Title fills with `API Handbook` and stays editable. The bookmark is saved as `My Handbook`. | As expected | Pass |
+| TC-03 | Message is exactly `Page title unavailable. You can enter a title yourself.` Save succeeds, the URL is the label, and the API returns title as an empty string. | As expected | Pass |
+| TC-04 | 201. Stored tags are exactly `qa` and `learning`, with no blanks or duplicates. | As expected | Pass |
+| TC-05 | Both show IDs 20 to 1 in descending order. | Oldest first, IDs 1 to 20, in both UI and API | Fail (DEF-01) |
+| TC-06 | Only bookmarks 19, 12, 6, 2 are shown, in that order. Clearing shows all 20. | As expected | Pass |
+| TC-07 | Each search returns only bookmark 8. The URL search is checked in both the UI and the API. | The title search works. The URL search finds nothing in the UI or API | Fail (DEF-02) |
+| TC-08 | Search alone shows 3, 5, 18. Both together show only 3 and 5. | As expected | Pass |
+| TC-09 | A no-results message is shown with no bookmark cards. Clearing shows all 20. | As expected | Pass |
+| TC-10 | New values are stored. `id`, `createdAt` and list position are unchanged. The new title is still shown after the refresh. | The new URL and tags are saved, but the title returns to its old value | Fail (DEF-04) |
+| TC-11 | Clear URL error is shown. API GET shows the bookmark unchanged. | As expected | Pass |
+| TC-12 | Each time the dialog closes, the bookmark remains and no DELETE request is sent. | The bookmark is deleted after both Cancel and Escape | Fail (DEF-03) |
+| TC-13 | The bookmark leaves the list, the original 20 remain, and API GET for its ID returns 404. | As expected | Pass |
+| TC-14 | Both changes remain, with the same IDs and `createdAt` values. | As expected | Pass |
+| TC-15 | Clear URL error is shown. The list and API still hold 20 bookmarks. | As expected | Pass |
+| TC-16 | Each returns 400 with code `VALIDATION_ERROR` and a non-empty message. Still 20 bookmarks. | The empty URL is accepted (201) and saved. The other six values are rejected correctly | Fail (DEF-05) |
+| TC-17 | 409 with code `DUPLICATE_URL`. Nothing new is saved. | As expected | Pass |
+| TC-18 | An empty-library message is shown. After saving, it is replaced by the new bookmark. | As expected | Pass |
+| TC-19 | The list and API GET show the bookmark unchanged. | As expected | Pass |
+| TC-20 | Smaller: 201. Larger: 413 with code `BODY_TOO_LARGE`, and it is not stored. | As expected | Pass |
+| TC-21 | Variants: 201 each. Own URL: 200. Another record's URL: 409, with that bookmark's URL unchanged. | As expected | Pass |
+| TC-22 | Exactly the 20 records in `synthetic-data.json` are returned, including IDs and timestamps. | As expected | Pass |
+| TC-23 | 200. Title becomes `API Handbook` and tags become an empty list. | Tags are cleared, but the title is not changed to API Handbook | Fail (DEF-04) |
+| TC-24 | 204 with an empty body, then 404 `NOT_FOUND` for both later requests. | As expected | Pass |
+| TC-25 | An actionable duplicate message is shown. Still 20 bookmarks. | As expected | Pass |
+| TC-26 | 1: IDs 19, 12, 6, 2. 2: empty list. 3: ID 1 only. 4: 400 `VALIDATION_ERROR`. | Tags in capitals find nothing. The part-tag and repeated-parameter checks are correct | Fail (DEF-06) |
 
 ### Report test names
 
@@ -267,7 +265,7 @@ Error: tag API
 - **Assistant and context supplied:** Claude Opus 5.6, with a screenshot of the search result.
 - **Prompt:** "Service testing is not visible."
 - **Relevant response:** Suggested that search ignores URLs, and gave four checks to confirm it or rule it out.
-- **Decision and rationale:** Accepted. [YOU: why, in one sentence]
+- **Decision and rationale:** Accepted. I followed the checks and saw the problem on the website and in the API myself.
 - **What I checked and the result:** Ran the four checks. The tag filter worked, and both the page and the API failed to find a bookmark by URL. Recorded as DEF-02.
 - **Related evidence:** [DEF-02-FR05-sql-practice.png](../src/evidence/DEF-02-FR05-sql-practice.png), [DEF-02-FR05-api-result.png](../src/evidence/DEF-02-FR05-api-result.png)
 
@@ -277,7 +275,7 @@ Error: tag API
 - **Assistant and context supplied:** Claude Opus 5.6, with the full console output.
 - **Prompt:** "Got this" (with the console output attached)
 - **Relevant response:** Linked one failure to DEF-02 and identified three possible new defects, each with a check to do by hand first.
-- **Decision and rationale:** Accepted. [YOU: why, in one sentence]
+- **Decision and rationale:** Accepted. I confirmed each one by hand before recording it.
 - **What I checked and the result:** Confirmed all three by hand and recorded them as DEF-04, DEF-05 and DEF-06. I also saw that the edited title appears to be saved until the page is refreshed, which the API test had not shown.
 - **Related evidence:** [api-rules-run1.txt](../src/evidence/api-rules-run1.txt), [DEF-04-FR06-after-refresh.png](../src/evidence/DEF-04-FR06-after-refresh.png), [DEF-05-FR09-empty-url-api.png](../src/evidence/DEF-05-FR09-empty-url-api.png), [DEF-06-FR04-capital-tag.png](../src/evidence/DEF-06-FR04-capital-tag.png)
 

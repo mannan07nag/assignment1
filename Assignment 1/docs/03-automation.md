@@ -1,7 +1,5 @@
 # Automation: Personal Bookmark Manager
 
-> DRAFT. Complete every **[YOU]** item and remove this note before submission.
-
 ## Implementation Plan vs. Actual
 
 | Item | Plan | Actual |
@@ -173,7 +171,7 @@ On Windows, stopping a process from a script ends it at once, so the application
 - **Assistant and context supplied:** Claude Opus 5.6, with the requirement and the output of the first run.
 - **Prompt:** Shared the failing test output (no separate prompt text).
 - **Relevant response:** Identified the failure as a mistake in its own locator, not a product defect, and suggested `/^delete/i`.
-- **Decision and rationale:** Accepted. [YOU: why, in one sentence]
+- **Decision and rationale:** Accepted. The error showed that two buttons matched, and after the change the test failed for the right reason.
 - **What I checked and the result:** Made the change and reran the file. Both tests then failed for the expected reason: the bookmark was deleted (404 instead of 200).
 - **Related evidence:** [delete-cancel.spec.js](../src/delete-cancel.spec.js), [defects.txt](../src/evidence/defects.txt)
 
@@ -183,7 +181,7 @@ On Windows, stopping a process from a script ends it at once, so the application
 - **Assistant and context supplied:** Claude Opus 5.6, with `playwright.config.js` and the output of full run 1.
 - **Prompt:** "Edit playwright.config.js"
 - **Relevant response:** Set `workers` to 1, added screenshots on failure and changed the default address to port 3001.
-- **Decision and rationale:** Accepted. [YOU: why, in one sentence]
+- **Decision and rationale:** Accepted. All the tests share one database.
 - **What I checked and the result:** Full run 2 reported "using 1 worker" and saved failure screenshots.
 - **Related evidence:** [playwright.config.js](../src/playwright.config.js), [all-tests-run2.txt](../src/evidence/all-tests-run2.txt)
 
@@ -193,7 +191,7 @@ On Windows, stopping a process from a script ends it at once, so the application
 - **Assistant and context supplied:** Claude Opus 5.6, with a screenshot of the stuck installation.
 - **Prompt:** "I need to get admin approvals for the version installation. That will take time. Can we downgrade it by any other method?"
 - **Relevant response:** Suggested using the installed Chrome through the `channel` setting instead of changing the Node.js version.
-- **Decision and rationale:** Accepted. [YOU: why, in one sentence]
+- **Decision and rationale:** Accepted. It needed no administrator approval, and the example test then passed.
 - **What I checked and the result:** The supplied smoke test passed with the new setting.
 - **Related evidence:** [playwright.config.js](../src/playwright.config.js), [results.txt](../src/evidence/results.txt)
 
@@ -202,4 +200,4 @@ On Windows, stopping a process from a script ends it at once, so the application
 - The test code was drafted by an AI assistant. The API, website and restart tests were first run by the assistant on a simplified stand-in application, then by me on the supplied application.
 - Every failure was compared with REQUIREMENTS.md and API.md. No expected result was changed to make a test pass.
 - **Correction made:** the ambiguous Delete locator described in Troubleshooting.
-- [YOU: after reading the test files, what you checked in the code]
+- **My part:** I ran all the tests, read the results and applied the locator and configuration changes. AI wrote most of the code. I did not review every line in detail, and I am still learning to explain it.
