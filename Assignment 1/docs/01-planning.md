@@ -107,7 +107,7 @@ Sources: REQUIREMENTS.md (approved expected behavior) and API.md (REST contract)
 |---|---|
 | Where do the test project and reports go? The checklist and the GitLab guide differ. | Resolved by the repository README: documents in `docs/`, everything else in `src/`. |
 | What is the deadline? | 24 December 2026. |
-| Is the demo needed as a link, a file or both? | Open. |
+| Is the demo needed as a link, a file or both? | Not confirmed. Provided as a link, as the assignment guide asks. |
 | Is a request body of exactly 32 KiB accepted? | Open. Only sizes just under and just over the limit were tested. |
 
 **Risks and blockers**
