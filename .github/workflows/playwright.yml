@@ -1,0 +1,78 @@
+name: Playwright tests
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: Assignment 1/src
+    env:
+      BASE_URL: http://127.0.0.1:3001
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.23.2
+
+      # The application under test is not part of this public repository.
+      # It is stored as a base64-encoded .tgz in a repository secret.
+      - name: Unpack the Bookmark Manager application
+        env:
+          APP_BUNDLE: ${{ secrets.BOOKMARK_APP_TGZ_B64 }}
+        run: |
+          if [ -z "$APP_BUNDLE" ]; then
+            echo "::error::Repository secret BOOKMARK_APP_TGZ_B64 is not set, so there is no application to test."
+            exit 1
+          fi
+          export APP_DIR="$RUNNER_TEMP/bookmark-app"
+          mkdir -p "$APP_DIR"
+          printf '%s' "$APP_BUNDLE" | base64 -d | tar xz -C "$APP_DIR"
+          npm ci --prefix "$APP_DIR"
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
+
+      - name: Start the application
+        run: |
+          cd "$APP_DIR"
+          PORT=3001 nohup npm start > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 30); do
+            curl -fsS "$BASE_URL/api/health" 2>/dev/null && exit 0
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/app.log"
+          exit 1
+
+      - name: Install test dependencies
+        run: npm ci
+
+      # Results of an earlier local run are committed. Remove them from the
+      # checkout so the artifact can only contain results of this run.
+      - name: Remove committed results
+        run: rm -rf playwright-report test-results reports/results.json
+
+      # Uses the Google Chrome that is preinstalled on the runner.
+      - name: Run all Playwright tests
+        id: tests
+        run: npm test
+
+      # Also upload when tests fail: that is when the report matters most.
+      - name: Upload test results
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-results
+          path: |
+            Assignment 1/src/playwright-report/
+            Assignment 1/src/test-results/
+            Assignment 1/src/reports/results.json
+          if-no-files-found: error
+          retention-days: 30
